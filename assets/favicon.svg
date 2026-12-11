@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .bg { fill: #F6F4F1; }
+      .mark { fill: #2D5A3F; }
+      .ink { fill: #1C1C1A; }
+    </style>
+  </defs>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <text x="32" y="37" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic" class="ink">A</text>
+  <circle class="mark" cx="46.5" cy="38.5" r="2.8"/>
+</svg>
