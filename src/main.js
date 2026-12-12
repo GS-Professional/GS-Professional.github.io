@@ -1,5 +1,3 @@
-import './style.css';
-
 const scenes = [...document.querySelectorAll('.scene')];
 const progress = document.querySelector('#progress');
 const chapterNumber = document.querySelector('#chapter-number');
