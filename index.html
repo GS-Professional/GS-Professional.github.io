@@ -2,106 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090e">
-  <meta name="description" content="Alex Morgan, software engineer and AI developer. A demo portfolio of projects, experience and technical interests.">
-  <title>Alex Morgan — Software Engineer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Goru Sanjay — Software Engineering &amp; AI</title>
+  <meta name="description" content="An interactive journey through Goru Sanjay’s education, software projects and interest in AI and machine learning.">
+  <meta name="theme-color" content="#070807">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="content.js"></script>
-  <script defer src="script.js"></script>
-  <script defer src="sculpture.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C22 17 23 18 40 20 23 22 22 23 20 40 18 23 17 22 0 20 17 18 18 17 20 0"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
   </svg>
-  <a href="#work" class="skip">Skip to work</a>
+  <div id="world" aria-hidden="true">
+    <div class="space"></div>
+    <picture id="landscape">
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/portrait.webp">
+      <img src="assets/eclipse.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas></canvas>
+    <div class="vignette"></div>
+  </div>
   <header>
-    <div class="wrap bar">
-      <a href="#home" class="logo" aria-label="Alex Morgan, home"><img src="assets/favicon.svg" alt="" width="54" height="34"></a>
-      <nav id="nav" aria-label="Main">
-        <a href="#home" aria-current="location">Home</a>
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-      </nav>
-      <a href="#contact" class="pill outline talk">Let’s talk <svg class="up-right"><use href="#arrow"/></svg></a>
-      <button class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    <a href="#prologue" class="logo" aria-label="Goru Sanjay, opening scene"><img src="assets/favicon.svg" alt=""></a>
+    <div class="utilities">
+      <button id="sound" aria-pressed="false" aria-label="Sound"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+      <button id="cv" aria-haspopup="dialog">Résumé <svg class="external"><use href="#arrow"/></svg></button>
+      <button id="menu" aria-haspopup="dialog">Chapters <span class="burger"></span></button>
     </div>
   </header>
+
   <main>
-    <section class="home" id="home" aria-labelledby="name">
-      <div class="wrap stage">
-        <div class="intro">
-          <div class="status"><i></i>Available for work</div>
-          <h1 id="name"><span>Alex</span> <span>Morgan<em>.</em></span></h1>
-          <p class="role">Software Engineer <b>&amp;</b> AI Developer</p>
-          <p class="summary">I build developer tools and AI systems that help people understand, write, and ship better code.</p>
-          <div class="actions">
-            <a href="#work" class="pill primary">View my work <svg class="down"><use href="#arrow"/></svg></a>
-            <button class="pill outline resume"><svg><use href="#paper"/></svg>Résumé</button>
-          </div>
-        </div>
-        <div class="art">
-          <div class="field" aria-hidden="true"></div>
-          <div class="orbit" aria-hidden="true"><i></i><i></i></div>
-          <div class="orbit second" aria-hidden="true"></div>
-          <canvas id="sculpture" tabindex="0" role="img" aria-label="A reflective 3D sculpture. Drag or use the arrow keys to rotate."></canvas>
-          <span class="hint"><svg viewBox="0 0 24 24"><path d="M6 6c-6 2-5 10 3 11h10m-4-4 4 4-4 4M18 18c6-2 5-10-3-11H5m4 4L5 7l4-4"/></svg>Drag to rotate</span>
-        </div>
-        <div class="rail">
-          <div class="location"><svg><use href="#globe"/></svg> Bengaluru, IN <span></span> <time id="clock">IST</time></div>
-          <a href="#work" class="scroll"><span></span>Scroll to explore</a>
-          <div class="controls" role="group" aria-label="Sculpture controls">
-            <span aria-live="polite" id="figure">01 / Trefoil</span>
-            <button class="circle" data-step="-1" aria-label="Previous sculpture"><svg class="left"><use href="#arrow"/></svg></button>
-            <button class="circle" data-step="1" aria-label="Next sculpture"><svg><use href="#arrow"/></svg></button>
-            <button class="circle" id="motion" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12m6-12v12"/><path class="play" d="M7 5v14l11-7Z"/></svg></button>
-          </div>
+    <section id="prologue" aria-labelledby="title">
+      <div class="title-block">
+        <div class="ornament"><svg><use href="#spark"/></svg></div>
+        <h1 id="title">Goru Sanjay</h1>
+        <p>Software Engineering <span>✦</span> AI &amp; ML</p>
+        <button id="play-film"><span><svg><use href="#play"/></svg></span>Play film</button>
+      </div>
+    </section>
+    <section id="origins" aria-labelledby="ed-title">
+      <div class="story">
+        <div class="kicker">02 &nbsp; / &nbsp; Education</div>
+        <h2 id="ed-title">Origins</h2>
+        <p id="bio"></p>
+        <div id="education"></div>
+      </div>
+    </section>
+    <section id="work" aria-labelledby="project-title">
+      <div class="story">
+        <div class="kicker">03 &nbsp; / &nbsp; Selected work</div>
+        <div id="project" aria-live="polite"></div>
+        <div class="picker" aria-label="Project selection" role="group">
+          <button id="prev-project" class="circle" aria-label="Previous project"><svg class="left"><use href="#arrow"/></svg></button>
+          <div class="project-steps"></div>
+          <button id="next-project" class="circle" aria-label="Next project"><svg><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
-    <section class="chapter wrap" id="work">
-      <p class="eyebrow">01 / Projects</p>
-      <h2>Selected work<em>.</em></h2>
-      <div class="projects" id="projects"></div>
-    </section>
-    <section class="chapter wrap" id="experience">
-      <p class="eyebrow">02 / Experience</p>
-      <h2>My journey<em>.</em></h2>
-      <div id="timeline"></div>
-    </section>
-    <section class="chapter wrap" id="about">
-      <p class="eyebrow">03 / About</p>
-      <h2>Behind the code<em>.</em></h2>
-      <div class="bio">
-        <div>
-          <p>I like finding the point where a tool makes someone stop and think, “Wait, how does this work?” Then I try to remove that step.</p>
-          <p>My first project was a script that sorted lecture notes by topic. These days I work on search, code review, and the interfaces that help people tell when a model gets something wrong.</p>
-          <button class="pill outline resume"><svg><use href="#paper"/></svg>View résumé</button>
-        </div>
-        <div id="skills"></div>
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="story">
+        <div class="kicker">04 &nbsp; / &nbsp; Technologies</div>
+        <h2 id="tools-title">Toolkit</h2>
+        <p id="focus"></p>
+        <dl id="stack"></dl>
       </div>
     </section>
-    <section class="chapter wrap" id="contact">
-      <p class="eyebrow">04 / Contact</p>
-      <h2>Let’s talk<em>.</em></h2>
-      <div class="mail">
-        <a id="email" href="mailto:alex@example.com">alex@example.com <svg class="up-right"><use href="#arrow"/></svg></a>
-        <button id="copy-email" class="circle" aria-label="Copy email address"><svg><use href="#copy"/></svg></button>
-        <span id="feedback" role="status"></span>
+    <section id="epilogue" aria-labelledby="end-title">
+      <div class="ending">
+        <div class="kicker">05 &nbsp; / &nbsp; Epilogue</div>
+        <h2 id="end-title">Let’s connect.</h2>
+        <a class="text-link" id="github" target="_blank" rel="noopener">Visit my GitHub <svg class="external"><use href="#arrow"/></svg></a>
+        <button class="replay"><svg><use href="#play"/></svg> Replay film</button>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 Alex Morgan · Demo portfolio</span><a href="#home">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
-  <dialog aria-labelledby="detail-title">
-    <form method="dialog"><button class="circle" aria-label="Close" autofocus><svg><use href="#cross"/></svg></button></form>
-    <div id="detail"></div>
+
+  <footer>
+    <div class="transport">
+      <button id="playback" class="circle" aria-label="Play film from here"><svg><use href="#play"/></svg></button>
+      <button class="location" aria-label="Choose chapter"><b>01</b><i></i><span>Prologue</span></button>
+    </div>
+    <button class="explore">Scroll to explore <svg><use href="#arrow"/></svg></button>
+    <div class="arrows">
+      <button class="circle" id="back" aria-label="Previous chapter"><svg class="left"><use href="#arrow"/></svg></button>
+      <button class="circle" id="forward" aria-label="Next chapter"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="timeline" aria-label="Film chapters" role="group"></div>
+  </footer>
+
+  <dialog id="index" aria-label="Chapter index">
+    <div class="dialog-head"><span>Chapter index</span><button class="circle close" aria-label="Close chapters"><svg><use href="#x"/></svg></button></div>
+    <nav aria-label="Chapters"></nav>
+    <button id="motion" aria-pressed="false">Reduce motion</button>
   </dialog>
+  <dialog id="resume" aria-label="Résumé">
+    <div class="dialog-head"><button id="print">Print / Save PDF</button><button class="circle close" aria-label="Close résumé"><svg><use href="#x"/></svg></button></div>
+    <article></article>
+  </dialog>
+  <noscript>Goru Sanjay · <a href="https://github.com/GS-Professional">View my profile on GitHub</a></noscript>
 </body>
 </html>

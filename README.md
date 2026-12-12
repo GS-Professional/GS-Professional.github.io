@@ -1,27 +1,27 @@
-# Orbital portfolio
+# Eclipse · Goru Sanjay
 
-An animated portfolio and printable résumé for GitHub Pages. Alex Morgan, the roles, projects and contact information are fictional demo content.
+A five-chapter portfolio that visitors can watch as a short interactive film or explore at their own pace. The opening uses separate cinematic artwork for wide and portrait screens. A Three.js camera moves past a globe, four project sculptures, a particle disk and a distant horizon.
 
 ## Preview
 
-Open `index.html` in a browser, or run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000). All assets are local. No build tools, remote APIs or tracking scripts are required.
+Run `python3 -m http.server 8000` from the repository root, then open [localhost](http://localhost:8000). The site uses browser ES modules, so serve it over HTTP instead of opening the repository's index file directly. It works as a static site from the root of a GitHub Pages branch. No dependency installation, build or external API is needed.
 
-## Personalize
+## Controls
 
-- Edit the name, role, availability, location, introduction, bio and email in `index.html`. Update both the visible email and the mailto link, plus the page title, description, logo label and footer.
-- Replace the example projects, timeline and skills in `content.js`. The cards, case studies, timeline and print layout share those entries. Use trusted, author-written content because the templates render HTML.
-- Update the local time zone and demo résumé label in `script.js`. Check the résumé in print preview after changing the text.
-- Replace `assets/favicon.svg` for the header mark and favicon. Theme variables and responsive breakpoints live in `styles.css`.
-- The site runs directly from the branch root. Changing a branch does not change the Pages publishing settings.
+- Play film starts the 77-second sequence. The footer button pauses or resumes it. The score starts muted and can be switched on separately.
+- Scroll, use the left and right keys, choose a chapter from the index or pick a timeline segment. Manual navigation interrupts playback.
+- The project controls select individual works. When those controls have focus, the left and right keys change projects.
+- Chapters includes a reduced motion switch. The site respects the system preference by default.
+- Résumé opens a short view with browser printing and PDF saving. Escape closes either dialog.
 
-## Interaction
+## Updating the site
 
-Drag the sculpture or focus it and use the arrow keys. The previous and next controls morph between three surfaces. Motion starts paused when the operating system requests reduced motion. The renderer also rests offscreen, behind dialogs and in hidden tabs.
+The public profile, education, tools, projects and GitHub links are in `content.js`. The résumé uses those same entries. Edit only with trusted content, as the page renders these fields as HTML. The name in the opening title and page metadata is in `index.html`. Timing, navigation and the synthesized score live in `script.js`. Each project is paired by index with a sculpture in `sculpture.js`. Add new geometry there when adding a fifth project.
 
-Open a project to read its case study. Use Next project to cycle, or Escape to close. The résumé dialog has a print button for saving a PDF with the browser.
+## Sources and credits
 
-## Implementation
-
-`sculpture.js` sweeps a tube along a parametric centerline, computes the light at each vertex and draws triangles with a depth buffer on a 2D canvas. A frame-time check reduces render resolution on slower devices. The project illustrations use inline SVG paths generated in `script.js`.
-
-DM Sans is bundled as two Latin WOFF subsets under the [SIL Open Font License](assets/OFL.txt).
+- [Public profile](https://github.com/GS-Professional/GS-Professional) and [AI Code Reviewer](https://github.com/GS-Professional/AI-CodeReviewer) for biographical and project information.
+- [Three.js r169](https://github.com/mrdoob/three.js/tree/r169), distributed locally under its [MIT license](vendor/THREE-LICENSE.txt). Three.js supplies geometry, scene transforms and perspective projection. A custom Canvas 2D renderer draws the points and paths without requiring WebGL.
+- [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), public domain. The globe uses sampled land coordinates in tenths of a degree. The route is illustrative.
+- Local subsets of [Cormorant Garamond](assets/OFL-display.txt) and [DM Sans](assets/OFL.txt) under the SIL Open Font License.
+- The eclipse and nebula backgrounds are AI-generated artwork for this portfolio. The foreground particles, geometry and sound are generated at runtime.
