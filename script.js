@@ -1,231 +1,215 @@
 import {profile} from './content.js';
-import {universe} from './sculpture.js';
+import {loadMedia} from './media.js';
 
-const $=selector=>document.querySelector(selector);
-const all=selector=>[...document.querySelectorAll(selector)];
-const chapters=['Prologue','Origins','Projects','Toolkit','Epilogue'];
-const sections=all('main section');
-const {education,toolkit,projects,github}=profile;
-const two=n=>String(n).padStart(2,'0');
-const arrow='<svg class="external" aria-hidden="true"><use href="#arrow"/></svg>';
-const reduceQuery=matchMedia('(prefers-reduced-motion:reduce)');
-const pointer={x:0,y:0};
-let reduce=reduceQuery.matches, project=0, chapter=0;
-let playing=false, part=0, elapsed=0, paused=false, tickAt=0, audio, gain, sound=false;
-
-$('#bio').textContent=profile.bio;
-$('#education').innerHTML=education.map(([dates,place,degree])=>
-  `<div class="school"><small>${dates}</small><h3>${place}</h3><p>${degree}</p></div>`).join('');
-$('#focus').textContent=profile.interests;
-$('#stack').innerHTML=toolkit.map(([name,list])=>`<dt>${name}</dt><dd>${list}</dd>`).join('');
-$('#github').href=github;
-$('#resume article').innerHTML=`
-  <h2>${profile.name}</h2>
-  <a href="${github}" target="_blank" rel="noopener">github.com/GS-Professional</a>
-  <p>${profile.bio}</p>
-  <h3>Education</h3>
-  ${[...education].reverse().map(([dates,place,degree])=>`<p><strong>${place}</strong> · ${dates}<br>${degree}</p>`).join('')}
-  <h3>Projects</h3>
-  ${projects.map(p=>`<p><a href="${github}/${p.repo}" target="_blank" rel="noopener">${p.title}</a> · ${p.area}<br>${p.description}</p>`).join('')}
-  <h3>Technical stack</h3>
-  <p>${toolkit.map(([name,list])=>`<strong>${name}</strong> · ${list}`).join('<br>')}</p>`;
-$('.project-steps').innerHTML=projects.map((p,i)=>`<button aria-label="${p.title}">${two(i+1)}</button>`).join('');
-function selectProject(i){
-  project=(i+projects.length)%projects.length;
-  const p=projects[project];
-  $('#project').innerHTML=`
-    <h2 id="project-title">${p.title}</h2><small>${p.area}</small>
-    <p>${p.description}</p><a class="text-link" href="${github}/${p.repo}" target="_blank" rel="noopener">View repository ${arrow}</a>`;
-  if(!reduce)$('#project').animate([{opacity:0,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:520,easing:'ease-out'});
-  all('.project-steps button').forEach((button,j)=>button.setAttribute('aria-pressed',j===project));
-}
-selectProject(0);
-all('.project-steps button').forEach((button,i)=>button.onclick=()=>{stop();selectProject(i)});
-$('#prev-project').onclick=()=>{stop();selectProject(project-1)};
-$('#next-project').onclick=()=>{stop();selectProject(project+1)};
-$('#project').onclick=stop;
-$('nav').innerHTML=chapters.map((label,i)=>`<a href="#${sections[i].id}"><small>${two(i+1)}</small>${label}</a>`).join('');
-$('.timeline').innerHTML=chapters.map(label=>`<button aria-label="Go to ${label}" title="${label}"></button>`).join('');
-const segments=all('.timeline button'),nav=all('nav a');
-const motion=$('#motion');
-function setMotion(value){
-  reduce=value;
-  document.documentElement.classList.toggle('reduced',value);
-  document.documentElement.classList.toggle('enabled',!value);
-  motion.setAttribute('aria-pressed',value);
-}
-setMotion(reduce);
-motion.onclick=()=>setMotion(!reduce);
-reduceQuery.onchange=()=>setMotion(reduceQuery.matches);
-function openPanel(panel){
-  stop();
-  panel.showModal();
-  panel.scrollTop=0;
-}
-$('#menu').onclick=$('.location').onclick=()=>openPanel($('#index'));
-$('#cv').onclick=()=>openPanel($('#resume'));
-$('#print').onclick=()=>window.print();
-all('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
-all('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{
-  if(event.target!==dialog)return;
-  const {left,right,top,bottom}=dialog.getBoundingClientRect();
-  if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom)dialog.close();
-}));
-
-// Native scroll snap remains usable for touch, wheel and browser navigation.
-function go(i,manual=true){
-  if(manual)stop();
-  if($('#index').open)$('#index').close();
-  const target=sections[Math.max(0,Math.min(i,sections.length-1))];
-  target.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'});
-  if(manual && location.protocol!=='file:')history.replaceState(null,'','#'+target.id);
-}
-nav.forEach((link,i)=>link.onclick=e=>{e.preventDefault();go(i)});
-segments.forEach((button,i)=>button.onclick=()=>go(i));
-$('.logo').onclick=e=>{e.preventDefault();go(0)};
-$('#forward').onclick=()=>go(chapter+1);
-$('#back').onclick=()=>go(chapter-1);
-$('.explore').onclick=()=>go(1);
-function updateChapter(i){
-  chapter=i;
-  document.body.classList.toggle('start',!i);
-  $('.location b').textContent=two(i+1);
-  $('.location span').textContent=chapters[i];
-  $('#back').disabled=i===0;
-  $('#forward').disabled=i===sections.length-1;
-  segments.forEach((button,j)=>{
-    button.style.setProperty('--progress',j<=i?1:0);
-    button.setAttribute('aria-current',i===j);
-    if(j===i)nav[j].setAttribute('aria-current','location');
-    else nav[j].removeAttribute('aria-current');
-  });
-  chord(i);
-}
-const cuts=[{scene:0,length:6},{scene:1,length:14},
-  ...projects.map((_,i)=>({scene:2,work:i,length:9})),{scene:3,length:13},{scene:4,length:8}];
-function stop(preserve=false){
-  paused=preserve===true && playing;
-  if(!playing)return;
-  playing=false;
-  document.body.classList.remove('playing');
-  $('#playback use').setAttribute('href','#play');
-  $('#playback').setAttribute('aria-label','Play film from here');
-  updateChapter(chapter);
-}
-function cut(){
-  const shot=cuts[part];
-  elapsed=0;
-  if(!shot){stop();return}
-  if(shot.scene!==chapter)go(shot.scene,false);
-  if(shot.work!==undefined)selectProject(shot.work);
-}
-function play(restart){
-  if(playing) return stop(true);
-  playing=true;
-  tickAt=performance.now();
-  const resume=paused&&!restart;
-  paused=false;
-  if(!resume)part=restart?0:cuts.findIndex(shot=>shot.scene===chapter && (chapter!==2||shot.work===project));
-  document.body.classList.add('playing');
-  $('#playback use').setAttribute('href','#pause');
-  $('#playback').setAttribute('aria-label','Pause film');
-  if(!resume)cut();
-}
-$('#play-film').onclick=()=>play(true);
-$('#playback').onclick=()=>play(false);
-$('.replay').onclick=()=>{stop();play(true)};
-addEventListener('wheel',stop,{passive:true});
-addEventListener('touchmove',stop,{passive:true});
-addEventListener('keydown',event=>{
-  if($('dialog[open]')||event.altKey||event.ctrlKey||event.metaKey)return;
-  if(['ArrowLeft','ArrowRight'].includes(event.key)){
-    event.preventDefault();
-    const step=event.key==='ArrowRight'?1:-1;
-    if(chapter===2&&event.target.closest('.picker')){stop();selectProject(project+step)}
-    else go(chapter+step);
-  } else if(event.key===' '&&!event.target.closest('button,a')){
-    event.preventDefault();play(false);
-  } else if(['PageUp','PageDown','ArrowDown','ArrowUp','Home','End','Escape','Tab'].includes(event.key))stop();
-});
-addEventListener('pointermove',e=>{
-  pointer.x=e.clientX/innerWidth*2-1; pointer.y=e.clientY/innerHeight*2-1;
-});
-
-// The score is opt-in. Each chapter retunes a quiet bank of oscillators.
-const voices=[];
-function chord(i){
-  if(!audio)return;
-  const root=[55,65.406,49,61.735,55][i];
-  voices.forEach((voice,n)=>voice.frequency.setTargetAtTime(root*[1,2,3,4.005,5.99,8][n],audio.currentTime,.7));
-}
-$('#sound').onclick=async()=>{
-  try{
-    if(!audio){
-      audio=new AudioContext();
-      gain=audio.createGain();gain.gain.value=0;gain.connect(audio.destination);
-      for(let i=0;i<6;i++){
-        const osc=audio.createOscillator(),volume=audio.createGain();
-        const lfo=audio.createOscillator(),depth=audio.createGain();
-        volume.gain.value=.17/(1+i*.43);
-        lfo.frequency.value=.052+i*.019;depth.gain.value=volume.gain.value*.8;
-        lfo.connect(depth).connect(volume.gain);lfo.start();
-        osc.connect(volume).connect(gain);osc.start();voices.push(osc);
-      }
-      chord(chapter);
-    }
-    await audio.resume();
-    sound=!sound;
-    gain.gain.setTargetAtTime(sound ? .42 : 0,audio.currentTime,.3);
-    $('#sound').setAttribute('aria-pressed',sound);
-    $('.sound-label').textContent=sound?'Sound on':'Sound off';
-  }catch{$('#sound').textContent='Audio unavailable'}
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const stage=$('#stage'), player=$('#cinema'), video=$('video'), seek=$('input[type=range]');
+const scenes=$('#scenes'), details=$('#profile');
+const chapters = [
+  [0, 'Earth'], [7.45, 'First light'], [11.63, 'First steps'], [15.45, 'School'],
+  [19.24, 'College'], [23.05, 'B.Tech'], [27.69, 'Circuits'], [35.94, 'M.Tech']
+];
+const pad = n => String(n).padStart(2,'0');
+const clock = s => '00:' + pad(Math.floor(Math.min(s,45)));
+const node = (tag, cls, text='') => {
+  const el=document.createElement(tag); el.className=cls; el.textContent=text; return el;
 };
-document.addEventListener('visibilitychange',()=>{
-  tickAt=performance.now();
-  if(document.hidden)audio?.suspend();
-  else if(sound)audio?.resume();
-});
-
-const draw=universe($('canvas'));
-let lastTime=0,lastProgress=0,staticKey='';
-const blocks=all('.title-block,.story,.ending');
-function animate(now){
-  requestAnimationFrame(animate);
-  if(now-lastTime<24)return;
-  const dt=Math.min(.1,(now-lastTime)/1000);lastTime=now;
-  if($('dialog[open]'))return;
-  const h=innerHeight;
-  let progress=0;
-  sections.forEach((section,i)=>{
-    const bounds=section.getBoundingClientRect();
-    if(bounds.top<=0)progress=i+Math.max(0,1-bounds.bottom/h);
-  });
-  progress=Math.max(0,Math.min(4,progress));
-  const current=Math.round(progress);
-  if(chapter!==current){paused=false;updateChapter(current)}
-  if(playing&&!document.hidden){
-    const shot=cuts[part];
-    elapsed+=Math.max(0,now-tickAt)/1000;
-    tickAt=now;
-    if(chapter===shot.scene){
-      const fraction=elapsed/shot.length;
-      const amount=chapter===2?(project+fraction)/projects.length:fraction;
-      segments[chapter].style.setProperty('--progress',amount);
-    }
-    if(elapsed>=shot.length){part++;cut()}
-  }
-  const view=[progress,project,innerWidth,innerHeight].join('/');
-  if(reduce && staticKey===view)return;
-  staticKey=reduce?view:'';
-  if(progress!==lastProgress || reduce){
-    blocks.forEach((block,i)=>{
-      const distance=Math.min(1,Math.abs(progress-i));
-      block.style.opacity=reduce?1:Math.max(0,1-distance*1.95);
-      block.style.transform=reduce?'none':'scale('+(1+(progress>i ? .19 : -.14)*distance)+')';
-    });
-  }
-  draw(now,progress,project,reduce,pointer,(progress-lastProgress)/dt);
-  lastProgress=progress;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motion) for(let i=0;i<95;i++){
+  const dot = node('i','');
+  const x=Math.random(), y=Math.random()*(1-x);
+  const r=.5+Math.random()*1.4;
+  dot.style.cssText='left:'+x*76+'%;top:'+y*80+'%;width:'+r+'px;height:'+r+'px;animation-delay:-'+Math.random()*5+'s';
+  $('.stars').append(dot);
 }
-updateChapter(0);
-requestAnimationFrame(animate);
+function renderProfile(){
+  $('.lead').textContent=profile.bio;
+  $('.interests').textContent=profile.interests;
+  for (const [years, school, degree] of [...profile.education].reverse()){
+    const line=node('div','school'), info=node('div','');
+    info.append(node('strong','',school),node('p','',degree));
+    line.append(node('span','',years),info);
+    $('.schools').append(line);
+  }
+  for (const [name,values] of profile.toolkit) $('dl').append(node('dt','',name),node('dd','',values));
+  for (const item of profile.projects) {
+    const link=node('a','project');
+    link.href=profile.github+'/'+item.repo;link.target='_blank';link.rel='noopener';
+    const info=node('div','');
+    info.append(node('strong','',item.title),node('small','',item.area));
+    link.append(info,node('p','',item.description),$('.git svg').cloneNode(true));
+    $('.projects').append(link);
+  }
+}
+renderProfile();
+let hideTimer, controller, pending=null, resume=false, loading;
+function hasDialog(){ return scenes.open || details.open }
+function wake(){
+  clearTimeout(hideTimer);
+  player.classList.remove('quiet');
+  if (!video.paused && !hasDialog()) hideTimer=setTimeout(()=>player.classList.add('quiet'),2300);
+}
+function showDialog(el){
+  if(el.open)return;
+  resume=!player.hidden && !video.paused;
+  video.pause();
+  el.showModal(); el.scrollTop=0;
+}
+function closeDialog(el,continuePlay=true) {
+  el.close();
+  if (continuePlay && resume && !player.hidden) play();
+  resume=false;
+}
+function showTab(id){
+  $('#bio').hidden=id!=='bio';$('#work').hidden=id!=='work';
+  for (const btn of all('.tabs button')) btn.setAttribute('aria-pressed',String(btn.dataset.tab===id));
+  showDialog(details);
+  details.scrollTop=0;
+}
+for(const btn of all('[data-tab]'))btn.onclick=()=>showTab(btn.dataset.tab);
+for(const el of [scenes,details]){
+  el.querySelector('.dismiss').onclick=()=>closeDialog(el);
+  el.addEventListener('cancel',e=>{e.preventDefault();closeDialog(el)});
+  el.onclick=e=>{
+    const pos=el.getBoundingClientRect();
+    if(e.target===el && (e.clientX<pos.left || e.clientX>pos.right || e.clientY<pos.top || e.clientY>pos.bottom))closeDialog(el);
+  };
+}
+for(const [i,[time,name]] of chapters.entries()){
+  for (const parent of ['.shots','.rail']){
+    const btn=node('button','');
+    const thumb=node('span','thumb');
+    thumb.style.setProperty('--position',i*100/(chapters.length-1)+'%');
+    btn.append(thumb);
+    if(parent==='.rail')btn.append(node('span','number',pad(i+1)));
+    else btn.append(node('span','stamp',clock(time)));
+    btn.append(document.createTextNode(name));
+    btn.setAttribute('aria-label','Play '+name+' at '+clock(time));
+    btn.onclick=()=>{if(scenes.open)closeDialog(scenes,false);start(time)};
+    $(parent).append(btn);
+  }
+}
+$('#jump').onclick=$('#chapters').onclick=()=>showDialog(scenes);
+function sound(){
+  video.muted=!video.muted;
+  document.body.classList.toggle('muted',video.muted);
+  for(const btn of all('.sound')){
+    btn.lastElementChild.textContent=video.muted?'Sound off':'Sound on';
+    btn.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');
+  }
+}
+for (const btn of all('.sound'))btn.onclick=sound;
+function waitForFilm(waiting){
+  clearTimeout(loading);
+  $('#buffer').hidden=true;
+  if(waiting)loading=setTimeout(()=>{$('#buffer').hidden=false},320);
+}
+function failed(){
+  waitForFilm(false);video.pause();
+  $('#trouble').hidden=false;
+  wake();
+}
+function play(){
+  if(player.hidden || hasDialog())return;
+  video.play().catch(err=>{
+    if(err.name==='NotAllowedError'||err.name==='AbortError'){
+      waitForFilm(false);wake();return;
+    }
+    failed();
+  });
+}
+function jump(t) {
+  pending=t;
+  if(video.readyState>=1){
+    video.currentTime=t; pending=null;
+  }
+  update();
+}
+function start(t=0){
+  stage.inert=true;
+  player.hidden=false;
+  $('#trouble').hidden=true;
+  wake();
+  waitForFilm(true);
+  if(!controller){
+    controller=new AbortController();
+    const signal=controller.signal;
+    loadMedia(video,signal).then(()=>{
+      if(signal.aborted)return;
+      if(video.paused && !player.hidden && !hasDialog() && video.readyState===0)play();
+    }).catch(()=>{if(!signal.aborted)failed()});
+  }
+  jump(t);
+  if(video.getAttribute('src'))play();
+  buttons();
+}
+function cover(){
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  video.pause();player.hidden=true;stage.inert=false;
+  $('#watch').focus({preventScroll:true});
+}
+function update(){
+  const t=pending??video.currentTime;
+  seek.value=String(t);
+  seek.style.setProperty('--at',Math.min(100,t/45*100)+'%');
+  seek.setAttribute('aria-valuetext',clock(t)+' of 00:45');
+  $('.time').textContent=clock(t)+' / 00:45';
+  const current=chapters.filter(([time])=>time<=t).pop();
+  $('#jump span').textContent=current?.[1]||'Earth';
+}
+function buttons(){
+  const name=video.paused?'Play':'Pause';
+  $('#toggle').setAttribute('aria-label',name);
+  $('#toggle use').setAttribute('href',video.paused?'#start':'#pause');
+  wake();
+}
+$('#watch').onclick=()=>start();
+$('#exit').onclick=cover;
+$('#toggle').onclick=()=>{video.paused?play():video.pause()};
+$('#retry').onclick=()=>{
+  const t=pending??video.currentTime;
+  controller?.abort(); controller=null;
+  video.removeAttribute('src'); video.load();start(t);
+};
+video.onclick=()=>{
+  if(player.classList.contains('quiet') && matchMedia('(pointer:coarse)').matches) wake();
+  else $('#toggle').click();
+};
+video.addEventListener('play',buttons);
+video.addEventListener('pause',buttons);
+video.addEventListener('loadedmetadata',()=>{if(pending!==null)jump(pending)});
+video.addEventListener('timeupdate',update);
+video.addEventListener('waiting',()=>waitForFilm(true));
+video.addEventListener('playing',()=>{waitForFilm(false);buttons()});
+video.addEventListener('canplay',()=>waitForFilm(false));
+video.addEventListener('error',failed);
+video.addEventListener('ended',()=>{cover();showTab('work')});
+seek.oninput=()=>{jump(+seek.value);wake()};
+player.onpointermove=e=>{if(e.pointerType!=='touch')wake()};
+player.onfocusin=wake;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
+$('#fullscreen').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(player.requestFullscreen)await player.requestFullscreen();
+    else video.webkitEnterFullscreen?.();
+  }catch{wake()}
+};
+if(!player.requestFullscreen && !video.webkitEnterFullscreen)$('#fullscreen').hidden=true;
+document.onkeydown=e=>{
+  if(hasDialog()||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='m'){sound();return}
+  if(player.hidden){
+    if(k===' ' && !e.target.closest('button,a,input')){e.preventDefault();start()}
+    return;
+  }
+  wake();
+  if(k==='escape')cover();
+  if(k==='f')$('#fullscreen').click();
+  if(k==='c')showDialog(scenes);
+  if(k===' ' && !e.target.closest('button')){e.preventDefault();$('#toggle').click()}
+  if(k==='arrowleft'||k==='arrowright'){
+    e.preventDefault();jump(Math.max(0,Math.min(44.95,video.currentTime+(k==='arrowleft'?-5:5))));
+  }
+};

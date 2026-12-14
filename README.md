@@ -1,27 +1,24 @@
-# Eclipse · Goru Sanjay
+# First Light
 
-A five-chapter portfolio that visitors can watch as a short interactive film or explore at their own pace. The opening uses separate cinematic artwork for wide and portrait screens. A Three.js camera moves past a globe, four project sculptures, a particle disk and a distant horizon.
+Goru Sanjay’s portfolio opens with a 45-second film. The chapter strip lets visitors jump between the opening view of Earth, first light, first steps, school, college, B.Tech, electronics and M.Tech. The end title leads to selected projects. Projects and the résumé are also accessible from the cover.
+
+The scenes are original illustrations of a life story. The character, home, schools and campus views are imagined. The education entries follow the [public profile](https://github.com/GS-Professional). The M.Tech completion date is an estimate.
 
 ## Preview
 
-Run `python3 -m http.server 8000` from the repository root, then open [localhost](http://localhost:8000). The site uses browser ES modules, so serve it over HTTP instead of opening the repository's index file directly. It works as a static site from the root of a GitHub Pages branch. No dependency installation, build or external API is needed.
+Serve the root over HTTP using `python3 -m http.server 8000`, then open <http://localhost:8000>. The files can be served directly from GitHub Pages. No build or third-party CDN is required.
 
-## Controls
+## Navigation
 
-- Play film starts the 77-second sequence. The footer button pauses or resumes it. The score starts muted and can be switched on separately.
-- Scroll, use the left and right keys, choose a chapter from the index or pick a timeline segment. Manual navigation interrupts playback.
-- The project controls select individual works. When those controls have focus, the left and right keys change projects.
-- Chapters includes a reduced motion switch. The site respects the system preference by default.
-- Résumé opens a short view with browser printing and PDF saving. Escape closes either dialog.
+- Use Play my story for continuous playback. Sound starts only after a user gesture.
+- Hover over a chapter for a preview or swipe through the thumbnail strip on a phone.
+- During playback, use Space to pause or resume, the arrow keys to seek five seconds, M for sound, C for chapters, F for fullscreen where supported, and Escape to return.
+- The film has an instrumental score and no spoken dialogue. A text synopsis is available to assistive technology. Reduced-motion settings disable the cover animations.
 
-## Updating the site
+## Updating the portfolio
 
-The public profile, education, tools, projects and GitHub links are in `content.js`. The résumé uses those same entries. Edit only with trusted content, as the page renders these fields as HTML. The name in the opening title and page metadata is in `index.html`. Timing, navigation and the synthesized score live in `script.js`. Each project is paired by index with a sculpture in `sculpture.js`. Add new geometry there when adding a fifth project.
-
-## Sources and credits
-
-- [Public profile](https://github.com/GS-Professional/GS-Professional) and [AI Code Reviewer](https://github.com/GS-Professional/AI-CodeReviewer) for biographical and project information.
-- [Three.js r169](https://github.com/mrdoob/three.js/tree/r169), distributed locally under its [MIT license](vendor/THREE-LICENSE.txt). Three.js supplies geometry, scene transforms and perspective projection. A custom Canvas 2D renderer draws the points and paths without requiring WebGL.
-- [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), public domain. The globe uses sampled land coordinates in tenths of a degree. The route is illustrative.
-- Local subsets of [Cormorant Garamond](assets/OFL-display.txt) and [DM Sans](assets/OFL.txt) under the SIL Open Font License.
-- The eclipse and nebula backgrounds are AI-generated artwork for this portfolio. The foreground particles, geometry and sound are generated at runtime.
+- Edit `content.js` for the bio, degrees, project descriptions, repository links and skills. The site does not request profile data at runtime.
+- Edit `script.js` for chapter names and starting times. Each thumbnail is one row of `assets/moments.webp`.
+- The degree titles in the film itself were rendered into the frames. Changing these requires a new video export.
+- `media.js` streams multiplexed H.264/AAC using Media Source Extensions and falls back to a single local Blob. The movie is requested only when playback is selected. Keep the initialization file and all 29 media fragments together. Concatenating `assets/reel/init.mp4` followed by `assets/reel/*.m4s` in lexicographic order recovers the web cut.
+- The local DM Sans and Cormorant Garamond fonts are distributed with their SIL Open Font Licenses in `assets/`.
