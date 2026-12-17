@@ -1,0 +1,30 @@
+{
+  "name": "gs-cinematic-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "preview": "python3 -m http.server 4173 --directory out",
+    "test": "node --test scripts/frames.test.mjs",
+    "export:pages": "npm run build && node scripts/export-pages.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "framer-motion": "11.18.2",
+    "@fontsource-variable/manrope": "5.2.8",
+    "@fontsource-variable/space-grotesk": "5.2.10"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "22.15.3",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.6",
+    "tailwindcss": "3.4.17",
+    "postcss": "8.5.3",
+    "autoprefixer": "10.4.21"
+  }
+}

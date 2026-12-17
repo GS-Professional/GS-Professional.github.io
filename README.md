@@ -1,1 +1,88 @@
-# GS-Professional.github.io
+# Goru Sanjay — cinematic portfolio
+
+A personal software engineering and applied AI portfolio, built around an immersive scroll-linked Canvas sequence. The design combines dual-tone cinematic artwork, a sticky hero, restrained typography, and a glass-like grid of actual GitHub projects.
+
+This design is an independent branch. It does not overwrite the production site or any earlier design.
+
+## Experience
+
+- Scroll through a cinematic introduction with three changing text overlays. The desktop film occupies 500 viewport heights; mobile uses a shorter sequence.
+- Jump directly to selected projects, education, and focus areas through the navigation or **Skip to work** link.
+- Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
+- Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
+
+The artwork is an original, anonymous ceramic bust, not a photograph or likeness of the portfolio owner. The project-card illustrations are conceptual UI graphics, not product screenshots.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Next.js static page"] --> B["Navigation and profile content"]
+    A --> C["Sticky scroll region"]
+    C --> D["Framer Motion scroll progress"]
+    D --> E["90-step frame index"]
+    E --> F["Canvas renderer"]
+    G["Preloaded WebP keyframes"] --> F
+    D --> H["Parallax text overlays"]
+    A --> I["Project grid and education"]
+    A --> J["Static export in docs/"]
+```
+
+| Location | Responsibility |
+| --- | --- |
+| `app/` | App Router page, metadata, typography, responsive styles |
+| `components/ScrollyCanvas.tsx` | Sticky canvas, preloading, resize/CSS-poster fallback, frame mapping |
+| `components/Overlay.tsx` | Motion-based scene opacity and vertical parallax |
+| `components/Projects.tsx` | Linked project cards and expandable technical details |
+| `lib/portfolio.ts` | Profile, public repositories, education and technical interests |
+| `lib/frames.ts` | Pure frame mapping, easing and cover geometry |
+| `public/sequence/` | Two optimized original WebP keyframes |
+| `docs/` | Prebuilt GitHub Pages-compatible static deployment |
+
+## Run locally
+
+Requires Node.js 20+ and npm; no API key, backend, or database is required.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
+
+The preview command serves the static export at http://localhost:4173.
+
+## GitHub Pages
+
+`docs/` already contains the static export and `.nojekyll`, so a rebuild in GitHub Actions is not required for this branch.
+
+To preview as the published user site, select **Settings → Pages → Deploy from a branch → design/cinematic-scroll → /docs**. This intentionally changes the live Pages deployment; only do it when you are ready. For later content changes, run `npm run export:pages` and commit the refreshed `docs/` directory.
+
+## Customize
+
+Update `lib/portfolio.ts` for content. The public profile is the source of the display name and education; project descriptions are based on each repository's README. The design deliberately excludes private repositories and unverified employment, metrics, or contact details.
+
+The cinematic animation currently composites two generated keyframes in 90 logical scroll steps with camera scaling and an eased dark transition. It is not footage of a genuine 3D head rotation. If a genuine sequential set of WebP frames is available, add them under `public/sequence/` and update the ordered `KEYFRAMES` list in `lib/frames.ts`. The renderer supports interpolation over more than two frames.
+
+The CSS poster remains available if JavaScript or the image preloader fails. Canvas rendering is capped at two device pixels per CSS pixel and a 2300-pixel maximum edge. Fonts are bundled at build time, rather than fetched from a third-party CDN.
+
+## Verification
+
+The production static export and TypeScript checks pass. Pure frame logic tests check index boundaries, easing monotonicity and cover geometry.
+
+The browser smoke test uses Python Playwright. With the preview server running, install Playwright and Chromium, then run:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser-smoke.py
+```
+
+It checks desktop (1440×900), phone (390×844), and compact phone (360×640) sizes; scroll-linked frame indices, responsive overflow, navigation, expandable project details, reduced motion, and browser errors.

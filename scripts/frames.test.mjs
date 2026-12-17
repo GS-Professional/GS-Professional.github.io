@@ -1,0 +1,31 @@
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+const src = readFileSync(new URL('../lib/frames.ts', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
+const { cover, clamp, smooth, frameForProgress, FRAME_COUNT } = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
+test('scroll progress is clamped to the frame range', () => {
+  assert.equal(frameForProgress(-1), 0);
+  assert.equal(frameForProgress(0), 0);
+  assert.equal(frameForProgress(.5), 45);
+  assert.equal(frameForProgress(1), 89);
+  assert.equal(frameForProgress(2), 89);
+  assert.equal(FRAME_COUNT, 90);
+});
+test('smooth easing stays monotonic and honors endpoints', () => {
+  assert.equal(smooth(0), 0); assert.equal(smooth(1), 1);
+  let prev = 0;
+  for(let i=0; i<=100; i++) { const current=smooth(i/100); assert.ok(current>=prev); prev=current; }
+  assert.equal(clamp(-2), 0); assert.equal(clamp(2), 1);
+});
+test('cover fills mobile, desktop, and landscape without gaps', () => {
+  for(const [w,h] of [[390,844],[1440,900],[1280,720],[360,640]]) {
+    for(const zoom of [1, 1.05, 1.1]){
+      const r=cover(1536,1024,w,h,zoom,.68,.34);
+      assert.ok(r.width>=w && r.height>=h);
+      assert.ok(r.x<=0 && r.y<=0 && r.x+r.width>=w-1e-6 && r.y+r.height>=h-1e-6);
+      assert.ok(Math.abs(r.width/r.height-1.5)<1e-8);
+    }
+  }
+});

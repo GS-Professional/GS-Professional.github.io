@@ -1,0 +1,53 @@
+from playwright.sync_api import sync_playwright
+import os
+from pathlib import Path
+with sync_playwright() as p:
+ launch=lambda: p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'),headless=True,args=['--no-sandbox','--disable-gpu','--single-process','--no-zygote'] if os.environ.get('CHROMIUM_SINGLE_PROCESS') else [])
+ browser=launch()
+ errors=[]
+ for name,viewport,mobile in [('desktop',{'width':1440,'height':900},False),('mobile',{'width':390,'height':844},True),('small',{'width':360,'height':640},True)]:
+  page=browser.new_page(viewport=viewport,device_scale_factor=1,is_mobile=mobile,has_touch=mobile)
+  page.on('pageerror', lambda e:errors.append(str(e)))
+  page.on('response', lambda r: errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 else None)
+  page.goto(os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4173/'), wait_until='networkidle')
+  page.locator('canvas.is-ready').wait_for(timeout=10000)
+  page.screenshot(path=f'/tmp/portfolio-{name}-hero.png')
+  assert page.evaluate('document.documentElement.scrollWidth === innerWidth'),name+' overflow'
+  initial=page.locator('canvas').get_attribute('data-frame')
+  assert initial=='0',initial
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.42)")
+  page.wait_for_timeout(950)
+  mid=page.locator('canvas').get_attribute('data-frame')
+  page.screenshot(path=f'/tmp/portfolio-{name}-mid.png')
+  assert 33<=int(mid)<=42,mid
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
+  page.wait_for_timeout(950)
+  end=page.locator('canvas').get_attribute('data-frame')
+  assert 76<=int(end)<=86,end
+  page.screenshot(path=f'/tmp/portfolio-{name}-end.png')
+  page.locator('.skip-film').click()
+  page.wait_for_timeout(1200)
+  assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
+  page.screenshot(path=f'/tmp/portfolio-{name}-work.png')
+  assert page.locator('.project').count()==4
+  page.locator('.project-details summary').first.click()
+  assert page.locator('.project-details').first.get_attribute('open') is not None
+  if mobile:
+   page.locator('.menu-button').click()
+   assert page.get_by_role('navigation').get_by_role('link',name='About').is_visible()
+   page.get_by_role('navigation').get_by_role('link',name='About').click()
+   page.wait_for_timeout(1000)
+   assert page.locator('.menu-button').get_attribute('aria-expanded')=='false'
+   assert page.locator('#about').evaluate('(e)=>e.getBoundingClientRect().top')<100
+  print(name, initial,mid,end, 'navigation and card detail passed')
+  page.close()
+  browser.close()
+  browser=launch()
+ page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+ page.goto(os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4173/'),wait_until='networkidle')
+ assert page.locator('.scroll-film').evaluate('(e)=>e.offsetHeight')<=850
+ assert page.locator('.scene-middle').count()==0
+ page.screenshot(path='/tmp/portfolio-reduced.png')
+ page.close()
+ print('reduced motion passed; errors:',errors); assert not errors
+ browser.close()
