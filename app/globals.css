@@ -27,7 +27,7 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
 .scroll-film{height:500vh;position:relative;isolation:isolate;background:#0a0d17}
 .film-sticky{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
 .hero-poster,.hero-canvas,.film-shade,.film-vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-poster{background:#080b16 url('/sequence/keyframe-00.webp') 51% 34%/cover no-repeat}
+.hero-poster{background: url('/sequence/portrait.webp') 77% 0%/auto 100% no-repeat,radial-gradient(ellipse at 92% 45%,#9d4d2e88,transparent 40%),radial-gradient(ellipse at 57% 35%,#23447d,transparent 52%),#080a13}
 .hero-canvas{display:block;opacity:0}
 .hero-canvas.is-ready{opacity:1}
 .film-shade{background:linear-gradient(90deg,#070a15ba 0%,#070b16a3 24%,#080b1643 50%,transparent 72%),linear-gradient(0deg,#080a10 0%,#080a10b5 7%,transparent 35%)}
@@ -146,12 +146,12 @@ h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.07em}
 .contact-mark{font-family:var(--display);font-size:clamp(13rem,28vw,25rem);position:absolute;line-height:1;font-weight:700;right:-4%;bottom:-12%;letter-spacing:-.13em;color:transparent;-webkit-text-stroke:1px #e7a78a30;pointer-events:none}
 .contact-mark span{-webkit-text-stroke:1px #ff946470}
 .footer{border-top:1px solid var(--line);padding:25px 0 36px;display:flex;align-items:center;justify-content:space-between;color:#a2a2ad;font-size:12px;gap:20px}.footer .brand{color:var(--ink);font-size:27px}.footer a:last-child:hover{color:var(--orange)}
-@media(max-width:900px){.wrap{width:calc(100% - 64px)}.scene-intro{margin-top:-155px}.scene h1{font-size:clamp(5rem,13vw,8.8rem)}.hero-poster{background-position:58% 35%}.section{padding-block:80px 65px}.section-heading{gap:20px}.project-copy{padding:22px}.chapter-track i{width:33px}.contact-section{padding:42px}}
+@media(max-width:900px){.wrap{width:calc(100% - 64px)}.scene-intro{margin-top:-155px}.scene h1{font-size:clamp(5rem,13vw,8.8rem)}.hero-poster{background-position:77% 0%,center,center}.section{padding-block:80px 65px}.section-heading{gap:20px}.project-copy{padding:22px}.chapter-track i{width:33px}.contact-section{padding:42px}}
 @media(max-width:650px){
  html{scroll-padding-top:64px}
  .wrap{width:calc(100% - 36px)}
  .site-header{padding:9px 0 17px}.nav{height:37px}.brand{font-size:30px}.menu-button{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ffffff33;border-radius:5px;background:#10141d;color:#ecebf3;font-size:12px;font-weight:700}.menu-button span{font-size:16px}.nav-links{display:none;position:absolute;left:18px;right:18px;top:54px;border:1px solid #ffffff26;border-radius:10px;padding:12px;gap:0;background:#11141ef5;flex-direction:column;align-items:stretch;box-shadow:0 15px 35px #0008}.nav-links.open{display:flex}.nav-links>a:not(.nav-github){padding:13px 12px}.nav-links>a[aria-current]:after{display:none}.nav-github{margin-top:6px;border-radius:6px;justify-content:space-between}
- .scroll-film{height:365vh}.hero-poster{background-position:71% 30%}.film-shade{background:linear-gradient(0deg,#080a10 1%,#080a10d9 13%,#080a108a 38%,#080a1014 70%),linear-gradient(90deg,#080a106b,transparent 80%)}.film-vignette{background:radial-gradient(ellipse at 62% 32%,transparent 25%,#03050b50 95%)}
+ .scroll-film{height:365vh}.hero-poster{background-size:auto 64%,cover,cover,cover;background-position:center 6%,center,center,center}.film-shade{background:linear-gradient(0deg,#080a10 1%,#080a10d9 13%,#080a108a 38%,#080a1014 70%),linear-gradient(90deg,#080a106b,transparent 80%)}.film-vignette{background:radial-gradient(ellipse at 62% 32%,transparent 25%,#03050b50 95%)}
  .scene,.scene-intro{top:auto;bottom:105px;left:0;max-width:100%;margin:0;width:100%}.intro-kicker{margin-bottom:17px;font-size:10px;letter-spacing:.05em}.scene h1{font-size:clamp(4.3rem,17vw,7rem);line-height:.81}.hero-last{margin-top:6px}.scene h2{font-size:clamp(3.4rem,13vw,5.4rem);line-height:.91}.scene p{font-size:14px;line-height:1.5;margin-top:18px;max-width:330px}.hero-actions{margin-top:22px;gap:20px}.primary-button,.secondary-button{padding:13px 15px;gap:20px;font-size:12px}.film-bottom{bottom:24px;gap:8px;font-size:10px}.scroll-prompt{gap:6px}.scroll-mouse{width:15px;height:24px}.scroll-mouse i{left:5px;top:4px}.chapter-track{gap:5px}.chapter-track span{font-size:0;gap:0}.chapter-track i{width:19px;height:2px}.skip-film{font-size:10px}
  .section{padding-block:66px 53px}.section-heading{display:block;margin-bottom:29px}.section-heading h2{font-size:clamp(3.2rem,12vw,4.6rem)}.section-heading>p{font-size:14px;margin-top:17px;max-width:420px}.eyebrow{font-size:10px;margin-bottom:13px}.projects-grid,.about-grid{grid-template-columns:1fr;gap:15px}.project-art{height:228px}.project-copy{padding:22px 20px}.project h3{font-size:1.9rem}.project p{font-size:13px}.about-grid>div{padding:23px 21px}.contact-section{padding:35px 22px;min-height:300px;margin-bottom:42px;margin-top:7px}.contact-content h2{font-size:clamp(2.7rem,10vw,4.5rem)}.contact-content p{font-size:13px}.contact-mark{font-size:14rem;right:-20%;bottom:-8%}.footer{padding:21px 0 25px;font-size:10px;gap:10px}.footer .brand{font-size:24px}.footer span{max-width:125px;text-align:center}
 }
@@ -167,3 +167,11 @@ h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.07em}
 .project-arrow .arrow-ne{width:15px;height:15px}.project-arrow .arrow-ne:before{width:14px;top:7px}.project-arrow .arrow-ne:after{width:9px;height:9px}
 .site-header.solid{background:#080a10f5;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
 @media(max-width:650px){.review-window{width:86%;transform:rotate(-4deg) scale(.82)}.quiz-window{transform:rotate(4deg) scale(.88)}}
+
+/* Portrait-specific grading: keep the image bright and natural, with darker text space. */
+.film-shade{background:linear-gradient(90deg,#070a15c2 0%,#070b1670 29%,#080b161c 50%,transparent 67%),linear-gradient(0deg,#080a10 0%,#080a10ad 7%,transparent 33%)}
+.film-vignette{background:radial-gradient(ellipse at 68% 34%,transparent 42%,#03050b70 100%)}
+@media(max-width:650px){
+ .film-shade{background:linear-gradient(0deg,#080a10 0%,#080a10e0 14%,#080a1070 35%,transparent 60%)}
+ .film-vignette{background:radial-gradient(ellipse at 50% 25%,transparent 38%,#03050b4a 100%)}
+}

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import ts from 'typescript';
 const src = readFileSync(new URL('../lib/frames.ts', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
-const { cover, clamp, smooth, frameForProgress, FRAME_COUNT } = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
+const moduleExports = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
+const { cover, clamp, smooth, frameForProgress, FRAME_COUNT } = moduleExports;
 test('scroll progress is clamped to the frame range', () => {
   assert.equal(frameForProgress(-1), 0);
   assert.equal(frameForProgress(0), 0);
@@ -26,6 +27,23 @@ test('cover fills mobile, desktop, and landscape without gaps', () => {
       assert.ok(r.width>=w && r.height>=h);
       assert.ok(r.x<=0 && r.y<=0 && r.x+r.width>=w-1e-6 && r.y+r.height>=h-1e-6);
       assert.ok(Math.abs(r.width/r.height-1.5)<1e-8);
+    }
+  }
+});
+
+test('portrait remains proportionate and visibly positioned throughout the scroll', () => {
+  const { portraitRect } = moduleExports;
+  for (const [w,h] of [[1440,900],[390,844],[360,640],[768,1024]]) {
+    const a=portraitRect(1198,1313,w,h,0);
+    const b=portraitRect(1198,1313,w,h,1);
+    assert.ok(a.y>=0 && b.y>=0 && b.width>a.width);
+    assert.ok(Math.abs(a.width/a.height-1198/1313)<1e-8);
+    assert.ok(Math.abs(b.width/b.height-1198/1313)<1e-8);
+    if (a.compact) {
+      assert.ok(Math.abs(a.x+a.width/2-w/2)<1e-8);
+      assert.ok(a.y+a.height<h*.8);
+    } else {
+      assert.ok(a.x+a.width/2>w*.65);
     }
   }
 });

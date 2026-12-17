@@ -1,6 +1,6 @@
 # Goru Sanjay — cinematic portfolio
 
-A personal software engineering and applied AI portfolio, built around an immersive scroll-linked Canvas sequence. The design combines dual-tone cinematic artwork, a sticky hero, restrained typography, and a glass-like grid of actual GitHub projects.
+A personal software engineering and applied AI portfolio, built around an immersive scroll-linked Canvas sequence. The design combines dual-tone studio lighting and a professional portrait, a sticky hero, restrained typography, and a glass-like grid of actual GitHub projects.
 
 This design is an independent branch. It does not overwrite the production site or any earlier design.
 
@@ -11,7 +11,7 @@ This design is an independent branch. It does not overwrite the production site 
 - Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
 
-The artwork is an original, anonymous ceramic bust, not a photograph or likeness of the portfolio owner. The project-card illustrations are conceptual UI graphics, not product screenshots.
+The hero uses a background-removed, studio-style edit of the portrait supplied by the portfolio owner; the original room background is not included. The project-card illustrations are conceptual UI graphics, not product screenshots.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ flowchart TD
     C --> D["Framer Motion scroll progress"]
     D --> E["90-step frame index"]
     E --> F["Canvas renderer"]
-    G["Preloaded WebP keyframes"] --> F
+    G["Preloaded transparent WebP portrait"] --> F
     D --> H["Parallax text overlays"]
     A --> I["Project grid and education"]
     A --> J["Static export in docs/"]
@@ -35,8 +35,8 @@ flowchart TD
 | `components/Overlay.tsx` | Motion-based scene opacity and vertical parallax |
 | `components/Projects.tsx` | Linked project cards and expandable technical details |
 | `lib/portfolio.ts` | Profile, public repositories, education and technical interests |
-| `lib/frames.ts` | Pure frame mapping, easing and cover geometry |
-| `public/sequence/` | Two optimized original WebP keyframes |
+| `lib/frames.ts` | Pure frame mapping, easing and portrait placement |
+| `public/sequence/` | Optimized transparent portrait |
 | `docs/` | Prebuilt GitHub Pages-compatible static deployment |
 
 ## Run locally
@@ -69,13 +69,13 @@ To preview as the published user site, select **Settings → Pages → Deploy fr
 
 Update `lib/portfolio.ts` for content. The public profile is the source of the display name and education; project descriptions are based on each repository's README. The design deliberately excludes private repositories and unverified employment, metrics, or contact details.
 
-The cinematic animation currently composites two generated keyframes in 90 logical scroll steps with camera scaling and an eased dark transition. It is not footage of a genuine 3D head rotation. If a genuine sequential set of WebP frames is available, add them under `public/sequence/` and update the ordered `KEYFRAMES` list in `lib/frames.ts`. The renderer supports interpolation over more than two frames.
+The hero animates the same background-removed portrait over 90 logical scroll steps with gentle camera scaling, depth-like movement, and shifting blue/amber studio glows. The face is not warped or rotated; this is a scroll-driven presentation of a still photograph rather than 3D footage. Replace `public/sequence/portrait.webp` with a transparent portrait to update the visual.
 
 The CSS poster remains available if JavaScript or the image preloader fails. Canvas rendering is capped at two device pixels per CSS pixel and a 2300-pixel maximum edge. Fonts are bundled at build time, rather than fetched from a third-party CDN.
 
 ## Verification
 
-The production static export and TypeScript checks pass. Pure frame logic tests check index boundaries, easing monotonicity and cover geometry.
+The production static export and TypeScript checks pass. Pure frame logic tests check index boundaries, easing monotonicity and cover geometry and portrait placement.
 
 The browser smoke test uses Python Playwright. With the preview server running, install Playwright and Chromium, then run:
 
