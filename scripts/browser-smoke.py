@@ -11,10 +11,25 @@ with sync_playwright() as p:
   page.on('response', lambda r: errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 else None)
   page.goto(os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4173/'), wait_until='networkidle')
   page.locator('canvas.is-ready').wait_for(timeout=10000)
+  page.locator('html.lenis').wait_for(timeout=10000)
+  assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
   page.screenshot(path=f'/tmp/portfolio-{name}-hero.png')
   assert page.evaluate('document.documentElement.scrollWidth === innerWidth'),name+' overflow'
   initial=page.locator('canvas').get_attribute('data-frame')
   assert initial=='0',initial
+  if not mobile:
+   page.mouse.move(600,350)
+   page.mouse.wheel(0,680)
+   page.wait_for_timeout(80)
+   intermediate=page.evaluate('scrollY')
+   assert 0<intermediate<660, f'wheel did not ease: {intermediate}'
+   page.wait_for_function("Math.abs(scrollY-680)<3 && !document.documentElement.classList.contains('lenis-smooth')", timeout=6000)
+   assert int(page.locator('canvas').get_attribute('data-frame'))>0
+   page.get_by_role('link',name='Goru Sanjay — home').click()
+   page.wait_for_function("scrollY===0 && document.querySelector('canvas').dataset.frame==='0' && !document.documentElement.classList.contains('lenis-smooth')", timeout=5000)
+   assert page.evaluate('location.hash')=='#home'
+   print('Lenis wheel easing passed:',intermediate)
+
   page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.42)")
   page.wait_for_timeout(950)
   mid=page.locator('canvas').get_attribute('data-frame')
@@ -28,6 +43,8 @@ with sync_playwright() as p:
   page.locator('.skip-film').click()
   page.wait_for_timeout(1200)
   assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
+  assert page.evaluate("location.hash")=='#work'
+  assert page.evaluate("document.activeElement.id")=='work'
   page.screenshot(path=f'/tmp/portfolio-{name}-work.png')
   assert page.locator('.project').count()==4
   page.locator('.project-details summary').first.click()
@@ -39,6 +56,8 @@ with sync_playwright() as p:
    page.wait_for_timeout(1000)
    assert page.locator('.menu-button').get_attribute('aria-expanded')=='false'
    assert page.locator('#about').evaluate('(e)=>e.getBoundingClientRect().top')<100
+   assert page.evaluate('location.hash')=='#about'
+   assert page.evaluate('document.activeElement.id')=='about'
   print(name, initial,mid,end, 'navigation and card detail passed')
   page.close()
   browser.close()
@@ -46,6 +65,8 @@ with sync_playwright() as p:
  page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
  page.goto(os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4173/'),wait_until='networkidle')
  assert page.locator('.scroll-film').evaluate('(e)=>e.offsetHeight')<=850
+ assert not page.locator('html.lenis').count()
+ assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
  assert page.locator('.scene-middle').count()==0
  page.screenshot(path='/tmp/portfolio-reduced.png')
  page.close()

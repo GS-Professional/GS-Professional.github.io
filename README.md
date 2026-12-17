@@ -10,6 +10,7 @@ This design is an independent branch. It does not overwrite the production site 
 - Jump directly to selected projects, education, and focus areas through the navigation or **Skip to work** link.
 - Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
+- Lenis smooths wheel scrolling and section navigation without transforming the document. Touch swipes, keyboard and scrollbar retain native behavior; reduced-motion preference disables Lenis.
 
 The hero uses a background-removed, studio-style edit of the portrait supplied by the portfolio owner; the original room background is not included. The project-card illustrations are conceptual UI graphics, not product screenshots.
 
@@ -19,7 +20,8 @@ The hero uses a background-removed, studio-style edit of the portrait supplied b
 flowchart TD
     A["Next.js static page"] --> B["Navigation and profile content"]
     A --> C["Sticky scroll region"]
-    C --> D["Framer Motion scroll progress"]
+    C --> K["Lenis document scroll"]
+    K --> D["Framer Motion scroll progress"]
     D --> E["90-step frame index"]
     E --> F["Canvas renderer"]
     G["Preloaded transparent WebP portrait"] --> F
@@ -31,6 +33,7 @@ flowchart TD
 | Location | Responsibility |
 | --- | --- |
 | `app/` | App Router page, metadata, typography, responsive styles |
+| `components/SmoothScroll.tsx` | Lenis lifecycle, eased wheel and anchor navigation, reduced-motion fallback |
 | `components/ScrollyCanvas.tsx` | Sticky canvas, preloading, resize/CSS-poster fallback, frame mapping |
 | `components/Overlay.tsx` | Motion-based scene opacity and vertical parallax |
 | `components/Projects.tsx` | Linked project cards and expandable technical details |
@@ -71,6 +74,8 @@ Update `lib/portfolio.ts` for content. The public profile is the source of the d
 
 The hero animates the same background-removed portrait over 90 logical scroll steps with gentle camera scaling, depth-like movement, and shifting blue/amber studio glows. The face is not warped or rotated; this is a scroll-driven presentation of a still photograph rather than 3D footage. Replace `public/sequence/portrait.webp` with a transparent portrait to update the visual.
 
+Lenis uses native document scrolling so the sticky Canvas and Framer Motion share the actual scroll position. Anchor navigation preserves the URL fragment and focuses its destination; the controller is disposed when unmounted.
+
 The CSS poster remains available if JavaScript or the image preloader fails. Canvas rendering is capped at two device pixels per CSS pixel and a 2300-pixel maximum edge. Fonts are bundled at build time, rather than fetched from a third-party CDN.
 
 ## Verification
@@ -85,4 +90,4 @@ python -m playwright install chromium
 python scripts/browser-smoke.py
 ```
 
-It checks desktop (1440×900), phone (390×844), and compact phone (360×640) sizes; scroll-linked frame indices, responsive overflow, navigation, expandable project details, reduced motion, and browser errors.
+It checks desktop (1440×900), phone (390×844), and compact phone (360×640) sizes; Lenis wheel smoothing, scroll-linked frame indices, responsive overflow, smooth anchor navigation, expandable project details, reduced motion, and browser errors.

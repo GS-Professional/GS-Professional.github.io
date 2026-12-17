@@ -175,3 +175,6 @@ h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.07em}
  .film-shade{background:linear-gradient(0deg,#080a10 0%,#080a10e0 14%,#080a1070 35%,transparent 60%)}
  .film-vignette{background:radial-gradient(ellipse at 50% 25%,transparent 38%,#03050b4a 100%)}
 }
+
+/* Lenis owns wheel/anchor easing when active; keep CSS fallback for no JS. */
+html.lenis{scroll-behavior:auto!important}

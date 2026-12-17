@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/space-grotesk';
+import 'lenis/dist/lenis.css';
 import './globals.css';
+import SmoothScroll from '@/components/SmoothScroll';
 
 export const metadata: Metadata = {
   title: 'Goru Sanjay — Software Engineering & Applied AI',
@@ -17,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><SmoothScroll/>{children}</body></html>;
 }
