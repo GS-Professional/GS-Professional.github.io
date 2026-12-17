@@ -17,6 +17,10 @@ with sync_playwright() as p:
   assert page.evaluate('document.documentElement.scrollWidth === innerWidth'),name+' overflow'
   initial=page.locator('canvas').get_attribute('data-frame')
   assert initial=='0',initial
+  assert page.locator('canvas').get_attribute('data-scene')=='0'
+  wave_first=page.locator('canvas').get_attribute('data-wave')
+  page.wait_for_function("before=>document.querySelector('canvas').dataset.wave!==before",arg=wave_first,timeout=5000)
+  assert page.locator('canvas').get_attribute('data-frame')=='0'
   if not mobile:
    page.mouse.move(600,350)
    page.mouse.wheel(0,680)
@@ -30,16 +34,28 @@ with sync_playwright() as p:
    assert page.evaluate('location.hash')=='#home'
    print('Lenis wheel easing passed:',intermediate)
 
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.25)")
+  page.wait_for_function("document.querySelector('canvas').dataset.transition==='0-1'")
+  page.screenshot(path=f'/tmp/portfolio-{name}-transition-1.png')
   page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.42)")
   page.wait_for_timeout(950)
   mid=page.locator('canvas').get_attribute('data-frame')
   page.screenshot(path=f'/tmp/portfolio-{name}-mid.png')
   assert 33<=int(mid)<=42,mid
+  assert page.locator('canvas').get_attribute('data-scene')=='1'
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.65)")
+  page.wait_for_function("document.querySelector('canvas').dataset.transition==='1-2'")
+  page.screenshot(path=f'/tmp/portfolio-{name}-transition-2.png')
   page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
   page.wait_for_timeout(950)
   end=page.locator('canvas').get_attribute('data-frame')
   assert 76<=int(end)<=86,end
+  assert page.locator('canvas').get_attribute('data-scene')=='2'
   page.screenshot(path=f'/tmp/portfolio-{name}-end.png')
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.42)")
+  page.wait_for_function("document.querySelector('canvas').dataset.scene==='1' && document.querySelector('canvas').dataset.transition==='none'")
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
+  page.wait_for_function("document.querySelector('canvas').dataset.scene==='2' && document.querySelector('canvas').dataset.transition==='none'")
   page.locator('.skip-film').click()
   page.wait_for_timeout(1200)
   assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
@@ -68,6 +84,10 @@ with sync_playwright() as p:
  assert not page.locator('html.lenis').count()
  assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
  assert page.locator('.scene-middle').count()==0
+ page.locator('canvas.is-ready').wait_for(timeout=10000)
+ assert page.locator('canvas').get_attribute('data-wave')=='0'
+ page.wait_for_timeout(500)
+ assert page.locator('canvas').get_attribute('data-wave')=='0'
  page.screenshot(path='/tmp/portfolio-reduced.png')
  page.close()
  print('reduced motion passed; errors:',errors); assert not errors

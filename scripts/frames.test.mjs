@@ -31,19 +31,41 @@ test('cover fills mobile, desktop, and landscape without gaps', () => {
   }
 });
 
-test('portrait remains proportionate and visibly positioned throughout the scroll', () => {
-  const { portraitRect } = moduleExports;
+test('avatar placement keeps head and hand within the visual area', () => {
+  const { avatarRect } = moduleExports;
   for (const [w,h] of [[1440,900],[390,844],[360,640],[768,1024]]) {
-    const a=portraitRect(1198,1313,w,h,0);
-    const b=portraitRect(1198,1313,w,h,1);
+    const a=avatarRect(960,960,w,h,0), b=avatarRect(960,960,w,h,1);
     assert.ok(a.y>=0 && b.y>=0 && b.width>a.width);
-    assert.ok(Math.abs(a.width/a.height-1198/1313)<1e-8);
-    assert.ok(Math.abs(b.width/b.height-1198/1313)<1e-8);
+    assert.ok(Math.abs(a.width/a.height-1)<1e-8);
+    assert.ok(a.x>=0 && a.x+a.width<=w+1);
+    assert.ok(b.x>=0 && b.x+b.width<=w+1);
     if (a.compact) {
       assert.ok(Math.abs(a.x+a.width/2-w/2)<1e-8);
-      assert.ok(a.y+a.height<h*.8);
-    } else {
-      assert.ok(a.x+a.width/2>w*.65);
-    }
+      assert.ok(a.y+a.height<h*.72);
+    } else assert.ok(a.x+a.width/2>w*.65);
   }
+});
+test('two scene transitions are continuous, bounded and reversible', () => {
+  const {sceneMix}=moduleExports;
+  assert.deepEqual(sceneMix(0),{from:0,to:0,mix:0});
+  assert.deepEqual(sceneMix(.42),{from:1,to:1,mix:0});
+  assert.deepEqual(sceneMix(1),{from:2,to:2,mix:0});
+  assert.ok(Math.abs(sceneMix(.25).mix-.5)<1e-8);
+  assert.ok(Math.abs(sceneMix(.64).mix-.5)<1e-8);
+  for(const [lo,hi] of [[.16,.3399],[.53,.7499]]){
+    let last=0;
+    for(let i=0;i<100;i++){
+      const p=lo+(hi-lo)*i/99, v=sceneMix(p).mix;
+      assert.ok(v>=last-1e-8&&v>=0&&v<=1);last=v;
+    }
+    assert.ok(last>.999);
+  }
+});
+test('greeting alternates the wave direction and then rests', () => {
+  const {waveSway}=moduleExports;
+  assert.equal(waveSway(0),0);
+  assert.ok(waveSway(.25)>0);
+  assert.ok(waveSway(.75)<0);
+  assert.equal(waveSway(3.8),0);
+  for(let i=0;i<100;i++) assert.ok(Math.abs(waveSway(i*.045))<=1);
 });

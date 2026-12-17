@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Goru Sanjay — Software Engineering & Applied AI',
     description: 'Building thoughtful software and exploring intelligent systems.',
     type: 'website',
-    images: ['/sequence/portrait.webp'],
+    images: ['/sequence/avatar-greet.webp'],
   },
   icons: { icon: '/icon.png' },
 };
