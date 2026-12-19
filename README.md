@@ -75,7 +75,7 @@ Update `lib/portfolio.ts` for content. The public profile is the source of the d
 
 The greeting rotates a single hand around the wrist with a small overlap at the joint. Continuous scroll progress blends the three poses directly on a transparent canvas. CSS handles the studio lights and lower fade. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
 
-Edit the education, provisional achievements and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. Verify the résumé figures before removing the draft notice in `app/page.tsx`.
+Edit the education, achievement cards and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. Confirm programming ratings before including them on the cards.
 
 Lenis uses native document scrolling so the sticky Canvas and Framer Motion share the actual scroll position. Anchor navigation preserves the URL fragment and focuses its destination; the controller is disposed when unmounted.
 

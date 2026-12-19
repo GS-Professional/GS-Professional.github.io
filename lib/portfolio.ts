@@ -21,11 +21,21 @@ export const focus = [
   { title: 'Computational foundations', detail: 'Mathematics, data science, and the principles behind reliable models.' },
 ];
 
+// Old résumé figures awaiting correction: CF 1452, LC 1640, 500+ solved, 286/37915.
 export const achievements = [
-  ['Competitive programming', 'I solved over 500 problems across coding platforms and reached ratings of 1,452 (Specialist) on Codeforces and 1,640 on LeetCode.'],
-  ['LeetCode Biweekly Contest 133', 'I placed 286th among 37,915 participants.'],
-  ['Mathematics olympiads', 'I qualified for the Indian Olympiad Qualifier in Mathematics (IOQM) in 2017–18 and 2018–19 and the Regional Mathematical Olympiad (RMO) in 2018–19.'],
-  ['AMTI Mathematics Competition', 'I ranked in the top 1% nationally in 2016–17.'],
+  { group: 'Competitive programming', cards: [
+    { title: 'Codeforces', mark: '</>', accent: 'cyan', text: 'I compete in timed rounds and revisit problems after each contest to find more efficient solutions.' },
+    { title: 'LeetCode', mark: '{ }', accent: 'gold', text: 'I practice algorithms and data structures through contest problems, including LeetCode Biweekly Contest 133.' },
+  ]},
+  { group: 'Competitive exams', cards: [
+    { title: 'JEE Advanced', mark: '5,632', accent: 'purple', text: 'I earned a General category rank of 5,632 in JEE Advanced 2021.' },
+    { title: 'JEE Main', mark: '1,628', accent: 'blue', text: 'I secured an OBC category rank of 1,628 in JEE Main 2021.' },
+  ]},
+  { group: 'Math olympiads', cards: [
+    { title: 'IOQM', mark: '2 years', accent: 'mint', text: 'I cleared the first stage of India’s mathematics olympiad programme in both 2017–18 and 2018–19.' },
+    { title: 'RMO', mark: '2018–19', accent: 'rose', text: 'I earned a place in the Regional Mathematical Olympiad, the proof-based second stage of India’s mathematics olympiad programme.' },
+    { title: 'AMTI · NMTC', mark: 'Top 1%', accent: 'coral', text: 'I cleared both rounds of AMTI’s National Mathematics Talent Contests and finished in the top 1% nationwide in 2016–17.' },
+  ]},
 ];
 export const contacts = [
   { label: 'Email', value: '', prefix: 'mailto:' },

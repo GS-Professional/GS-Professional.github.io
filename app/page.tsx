@@ -17,11 +17,20 @@ export default function Home(){
             <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.period} · CGPA {e.cgpa}/10</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p></div>)}</div>
             <div className="focus-panel"><h3>What I’m exploring</h3>{focus.map(item=><div className="focus-row" key={item.title}><h4>{item.title}</h4><p>{item.detail}</p></div>)}</div>
           </div>
-          <section className="achievements" aria-labelledby="achievements">
-            <h3 id="achievements">Achievements</h3>
-            <p className="draft-note">Draft · Results and dates are pending verification.</p>
-            <dl>{achievements.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
-          </section>
+        </section>
+        <section id="achievements" className="section achievements wrap" aria-labelledby="achievement-title">
+          <h2 className="eyebrow" id="achievement-title">Achievements</h2>
+          {achievements.map(({group,cards})=><div className="result-group" key={group}>
+            <h3>{group}</h3>
+            <div className="result-grid">
+              {cards.map(({title,mark,accent,text})=><article key={title} className={'project result '+accent}>
+                <div className="result-art" aria-hidden="true"><strong>{mark}</strong>
+                  <div className="rings">{Array.from({length:9},(_,i)=><i key={i} style={{transform:'rotate('+(i*14)+'deg)'}}/>)}</div>
+                </div>
+                <div className="project-copy"><h4>{title}</h4><p>{text}</p></div>
+              </article>)}
+            </div>
+          </div>)}
         </section>
         <section id="contact" className="contact-section wrap">
           <div className="contact-content"><div className="eyebrow">Connect</div><h2>Let’s build<br/><em>something useful.</em></h2>
@@ -35,6 +44,6 @@ export default function Home(){
         </section>
       </div>
     </main>
-    <footer className="footer wrap"><a className="brand" href="#home" aria-label="Back to top">GS<span className="brand-period">.</span></a><span>Goru Sanjay · Personal portfolio</span><a href="#home">Back to top ↑</a></footer>
+    <footer className="footer wrap"><a className="brand" href="#home" aria-label="Back to top">GS<span className="brand-period">.</span></a><a href="#home">Back to top ↑</a></footer>
   </>;
 }

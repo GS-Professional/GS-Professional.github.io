@@ -1,21 +1,26 @@
 'use client';
 import { useState, useEffect } from 'react';
-const links = [{id:'work',label:'Work'}, {id:'about',label:'About'}, {id:'contact',label:'Contact'}];
+const links = [{id:'work',label:'Work'}, {id:'about',label:'About'}, {id:'achievements',label:'Achievements'}, {id:'contact',label:'Contact'}];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(entry.target.id === 'home' ? '' : entry.target.id);
+    const sections = ['home', ...links.map(link=>link.id)].map(id=>document.getElementById(id));
+    const update = () => {
+      const marker = Math.max(100, window.innerHeight * .28);
+      let current = '';
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= marker) current = section.id;
       }
-    }, { rootMargin: '-15% 0px -65% 0px' });
-    for (const id of ['home', ...links.map(l=>l.id)]) {
-      const el = document.getElementById(id); if (el) observer.observe(el);
-    }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
+      setActive(current === 'home' ? '' : current);
+    };
+    update();
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
     document.addEventListener('keydown', onKey);
-    return () => { observer.disconnect(); document.removeEventListener('keydown',onKey); };
+    return () => { window.removeEventListener('scroll',update); window.removeEventListener('resize',update); document.removeEventListener('keydown',onKey); };
   }, []);
   return <header className={"site-header" + (active ? " solid" : "")}>
     <nav className="nav wrap" aria-label="Main navigation">

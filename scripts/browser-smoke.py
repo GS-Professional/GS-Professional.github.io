@@ -59,26 +59,36 @@ with sync_playwright() as p:
   assert not page.locator('.skip-film,.chapter-track,.hero-actions,.nav-github').count()
   assert page.locator('h1').inner_text().split()==['Hi,','Sanjay','here.']
   assert page.locator('#contact a').count()==1
-  assert page.locator('.achievements dt').count()==4
+  assert page.locator('#achievements article').count()==7
+  assert 'IOQM' in page.locator('#achievements h4').all_text_contents()
+  assert 'PRMO' not in page.locator('#achievements').inner_text()
+  assert page.locator('.draft-note,.footer>span').count()==0
   assert '8.95/10' in page.locator('#about').inner_text()
   page.locator('.scroll-prompt').click()
-  page.wait_for_timeout(1200)
+  page.wait_for_function("document.activeElement.id==='work'",timeout=6000)
   assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
   assert page.evaluate("location.hash")=='#work'
   assert page.evaluate("document.activeElement.id")=='work'
   page.screenshot(path=f'/tmp/portfolio-{name}-work.png')
-  assert page.locator('.project').count()==4
+  assert page.locator('#work .project').count()==4
   page.locator('.project-details summary').first.click()
   assert page.locator('.project-details').first.get_attribute('open') is not None
   if mobile:
    page.locator('.menu-button').click()
    assert page.get_by_role('navigation').get_by_role('link',name='About').is_visible()
    page.get_by_role('navigation').get_by_role('link',name='About').click()
-   page.wait_for_timeout(1000)
+   page.wait_for_function("document.activeElement.id==='about'",timeout=6000)
    assert page.locator('.menu-button').get_attribute('aria-expanded')=='false'
    assert page.locator('#about').evaluate('(e)=>e.getBoundingClientRect().top')<100
    assert page.evaluate('location.hash')=='#about'
    assert page.evaluate('document.activeElement.id')=='about'
+  if mobile: page.locator('.menu-button').click()
+  nav=page.get_by_role('navigation').get_by_role('link',name='Achievements')
+  nav.click()
+  page.wait_for_function("document.activeElement.id==='achievements'",timeout=6000)
+  assert page.locator('nav a[href="#achievements"]').get_attribute('aria-current')=='location'
+  assert page.evaluate('location.hash')=='#achievements'
+  page.locator('#achievements').screenshot(path=f'/tmp/{name}-results.png')
   print(name, initial,mid,end, 'navigation and card detail passed')
   page.close()
   browser.close()
