@@ -1,11 +1,11 @@
 import Header from '@/components/Header';
 import ScrollyCanvas from '@/components/ScrollyCanvas';
 import Projects from '@/components/Projects';
-import { profile, focus, achievements, contacts } from '@/lib/portfolio';
+import { profile, skills, achievements, contacts } from '@/lib/portfolio';
 
 export default function Home(){
   return <>
-    <a href="#work" className="a11y-skip">Skip to projects</a>
+    <a href="#projects" className="a11y-skip">Skip to projects</a>
     <Header/>
     <main>
       <ScrollyCanvas/>
@@ -14,14 +14,19 @@ export default function Home(){
         <section id="about" className="section about-section wrap">
           <div className="section-heading"><div><div className="eyebrow">About me</div><h2>Goru <em>Sanjay.</em></h2></div><p>{profile.summary}</p></div>
           <div className="about-grid">
-            <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.period} · CGPA {e.cgpa}/10</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p></div>)}</div>
-            <div className="focus-panel"><h3>What I’m exploring</h3>{focus.map(item=><div className="focus-row" key={item.title}><h4>{item.title}</h4><p>{item.detail}</p></div>)}</div>
+            <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.period} · CGPA {e.cgpa}/10</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p>
+              <h5>{e.degree==='M.Tech'?'Semester 1 coursework':'Relevant coursework'}</h5>
+              <ul>{e.courses.map(course=><li key={course}>{course}</li>)}</ul></div>)}</div>
+            <div className="focus-panel"><h3>Technical skills</h3>
+              {skills.map(([label,value])=><div className="focus-row" key={label}><h4>{label}</h4><p>{value}</p></div>)}
+              <div className="focus-row interests"><h4>Beyond the keyboard</h4><p>In my free time, I play cricket and carrom.</p></div></div>
           </div>
         </section>
         <section id="achievements" className="section achievements wrap" aria-labelledby="achievement-title">
           <h2 className="eyebrow" id="achievement-title">Achievements</h2>
           {achievements.map(({group,cards})=><div className="result-group" key={group}>
             <h3>{group}</h3>
+            {group==='Competitive programming' && <p className="solved">I’ve solved <strong>over 500 programming problems</strong> across Codeforces, LeetCode and other platforms.</p>}
             <div className="result-grid">
               {cards.map(({title,mark,accent,text})=><article key={title} className={'project result '+accent}>
                 <div className="result-art" aria-hidden="true"><strong>{mark}</strong>

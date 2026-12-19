@@ -64,13 +64,19 @@ with sync_playwright() as p:
   assert 'PRMO' not in page.locator('#achievements').inner_text()
   assert page.locator('.draft-note,.footer>span').count()==0
   assert '8.95/10' in page.locator('#about').inner_text()
-  page.locator('.scroll-prompt').click()
-  page.wait_for_function("document.activeElement.id==='work'",timeout=6000)
-  assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
-  assert page.evaluate("location.hash")=='#work'
-  assert page.evaluate("document.activeElement.id")=='work'
+  assert page.locator('.scroll-prompt').count()==0
+  if mobile: page.locator('.menu-button').click()
+  page.get_by_role('navigation').get_by_role('link',name='Projects').click()
+  page.wait_for_function("document.activeElement.id==='projects'",timeout=6000)
+  assert page.locator('#projects').evaluate('(e)=>e.getBoundingClientRect().top')<110
+  assert page.evaluate("location.hash")=='#projects'
+  assert page.evaluate("document.activeElement.id")=='projects'
   page.screenshot(path=f'/tmp/portfolio-{name}-work.png')
-  assert page.locator('#work .project').count()==4
+  assert page.locator('#projects .project').count()==4
+  assert page.locator('#projects h3').all_text_contents()[0]=='CampusHive'
+  assert page.locator('.edu li').count()==13
+  assert 'over 500' in page.locator('.solved').inner_text()
+  assert page.locator('.result-art strong').all_text_contents()[:2]==['1,341','1,610']
   page.locator('.project-details summary').first.click()
   assert page.locator('.project-details').first.get_attribute('open') is not None
   if mobile:

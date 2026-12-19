@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-const links = [{id:'work',label:'Work'}, {id:'about',label:'About'}, {id:'achievements',label:'Achievements'}, {id:'contact',label:'Contact'}];
+const links = [{id:'projects',label:'Projects'}, {id:'about',label:'About'}, {id:'achievements',label:'Achievements'}, {id:'contact',label:'Contact'}];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');

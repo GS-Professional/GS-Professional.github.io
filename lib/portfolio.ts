@@ -1,31 +1,31 @@
 export const profile = {
   name: 'Goru Sanjay',
   github: 'https://github.com/GS-Professional',
-  summary: 'I’m interested in software engineering, artificial intelligence, and the intersection of mathematics and computing. I build projects to explore how ideas become useful, reliable software.',
+  summary: 'I’m an M.Tech student at NITK Surathkal with a B.Tech from IIT (ISM) Dhanbad. I build software for students and developers, from campus discussion tools to automated code review.',
   education: [
-    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', cgpa: '8.95', period: '2026 – 2028 (expected)' },
-    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', cgpa: '7.00', period: '2021 – 2025' },
+    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', courses: ['Data Structures and Algorithms', 'Scalable Systems', 'Machine Learning', 'Probability, Statistics and Stochastic Processes', 'Linear Algebra'], cgpa: '8.95', period: '2026 – 2028 (expected)' },
+    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', courses: ['Computer Programming in C++ with Lab', 'Data Structures and Algorithms in C++', 'Probability and Statistics', 'Linear Algebra', 'Object-Oriented Programming in C++', 'Soft Computing', 'Computer Networks', 'Graph Algorithms'], cgpa: '7.00', period: '2021 – 2025' },
   ],
 };
-export type Artwork = 'review' | 'memory' | 'board' | 'quiz';
+export type Artwork = 'review' | 'memory' | 'board' | 'campus';
 export type Project = { title: string; category: string; description: string; stack: string[]; repo: string; artwork: Artwork; highlights: string[] };
 export const projects: Project[] = [
+  { title: 'CampusHive', category: 'Full-stack · Education', description: 'A campus knowledge base where students can find answers from earlier batches, discuss a specific PDF page and share course notes.', stack: ['TypeScript', 'React', 'Hono', 'PostgreSQL'], repo: 'CampusHive', artwork: 'campus', highlights: ['Course discussions organized by syllabus topic', 'PostgreSQL row-level security for campus and private conversations', 'Shared workspaces and revision tools in a local preview'] },
   { title: 'AI Code Reviewer', category: 'Applied AI · Developer tools', description: 'Repository-aware review with evidence-grounded findings, specialist agents, and explicit human approval before publishing comments.', stack: ['Python', 'Git', 'LLMs'], repo: 'AI-CodeReviewer', artwork: 'review', highlights: ['Revision-aware context retrieval', 'Exact source citation verification', 'Evaluation and offline replay'] },
   { title: 'AI Personal Assistant', category: 'Agentic AI · Local-first', description: 'A portable, file-based memory system that preserves project decisions, evidence, and next actions across assistant sessions.', stack: ['Python', 'Markdown', 'Git'], repo: 'AI-PersonalAssistant', artwork: 'memory', highlights: ['Evidence-linked memory', 'Reviewable updates', 'Offline-first design'] },
   { title: 'BoardRoom', category: 'Full-stack · Real-time', description: 'A multi-user collaborative whiteboard with synchronized drawing, live presence, persistent boards, and independent undo and redo.', stack: ['React', 'Canvas', 'Socket.IO'], repo: 'BoardRoom', artwork: 'board', highlights: ['Real-time stroke synchronization', 'Per-user undo and redo', 'Room persistence'] },
-  { title: 'QuizCraft AI', category: 'Full-stack · Applied AI', description: 'An AI-assisted quiz creation and live assessment platform with educator review, multiplayer sessions, and leaderboards.', stack: ['TypeScript', 'React', 'Node.js'], repo: 'AIQuizCraft', artwork: 'quiz', highlights: ['AI question generation', 'Educator review workflow', 'Real-time participant sessions'] },
 ];
-export const focus = [
-  { title: 'Software engineering', detail: 'Algorithms, system design, real-time applications, and maintainable software.' },
-  { title: 'Applied AI', detail: 'Machine learning, LLM-based systems, evaluation, and agentic workflows.' },
-  { title: 'Computational foundations', detail: 'Mathematics, data science, and the principles behind reliable models.' },
+export const skills = [
+  ['Languages', 'C, C++, Python, JavaScript, TypeScript'],
+  ['Web development', 'HTML, CSS, React, Node.js, Express, Hono'],
+  ['Data and tools', 'PostgreSQL, MongoDB, Redis, Git'],
+  ['Computer science', 'Object-oriented programming, operating systems, database management systems, computer networks and API design'],
+  ['Problem solving', 'Data structures, algorithms and number theory'],
 ];
-
-// Old résumé figures awaiting correction: CF 1452, LC 1640, 500+ solved, 286/37915.
 export const achievements = [
   { group: 'Competitive programming', cards: [
-    { title: 'Codeforces', mark: '</>', accent: 'cyan', text: 'I compete in timed rounds and revisit problems after each contest to find more efficient solutions.' },
-    { title: 'LeetCode', mark: '{ }', accent: 'gold', text: 'I practice algorithms and data structures through contest problems, including LeetCode Biweekly Contest 133.' },
+    { title: 'Codeforces', mark: '1,341', accent: 'cyan', text: 'I reached a rating of 1,341 on Codeforces, competing in timed algorithm contests.' },
+    { title: 'LeetCode', mark: '1,610', accent: 'gold', text: 'I earned a LeetCode contest rating of 1,610 through competitive problem solving.' },
   ]},
   { group: 'Competitive exams', cards: [
     { title: 'JEE Advanced', mark: '5,632', accent: 'purple', text: 'I earned a General category rank of 5,632 in JEE Advanced 2021.' },

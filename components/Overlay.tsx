@@ -13,12 +13,12 @@ export default function Overlay({progress, reduced, chapter}: {progress: MotionV
     </motion.div>
     {!reduced && <>
       <motion.div className="scene scene-middle" style={{opacity: opacity1, y: y1}} aria-hidden={chapter !== 1}>
-        <h2>From ideas<br/>to <em>systems.</em></h2>
-        <p>Turning curiosity into software through design, algorithms, and rigorous engineering.</p>
+        <h2>M.Tech at<br/><em>NITK Surathkal.</em></h2>
+        <p>I’m studying Computational and Data Science and expect to graduate in 2028. I’m looking for software engineering roles.</p>
       </motion.div>
       <motion.div className="scene scene-final" style={{opacity: opacity2, y: y2}} aria-hidden={chapter !== 2}>
-        <h2>Where code<br/>meets <em>intelligence.</em></h2>
-        <p>Exploring the intersection of computing, mathematics, and AI.</p>
+        <h2>AI for<br/><em>code review.</em></h2>
+        <p>I built a Python tool that checks AI review comments against changed lines, related code and tests before a developer publishes them.</p>
       </motion.div>
     </>}
   </div>;

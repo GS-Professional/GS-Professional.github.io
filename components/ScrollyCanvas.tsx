@@ -108,9 +108,6 @@ export default function ScrollyCanvas() {
       <div className="film-shade" aria-hidden="true"/>
       <div className="film-vignette" aria-hidden="true"/>
       <Overlay progress={scrollYProgress} reduced={reduced} chapter={chapter}/>
-      <div className="film-bottom wrap">
-        <a className="scroll-prompt" href="#work"><span className="scroll-mouse"><i/></span><span>Scroll to explore</span></a>
-      </div>
     </div>
   </section>;
 }

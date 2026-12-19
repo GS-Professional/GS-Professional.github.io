@@ -7,7 +7,7 @@ This design is an independent branch. It does not overwrite the production site 
 ## Experience
 
 - Scroll through a cinematic introduction with three changing text overlays. The scroll region spans 3.4 viewport heights.
-- Jump directly to selected projects, education, and focus areas through the navigation or **Scroll to explore** link.
+- Use the navigation to jump to personal projects, education and skills, achievements or contact details.
 - Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
 - Lenis smooths wheel scrolling and section navigation without transforming the document. Touch swipes, keyboard and scrollbar retain native behavior; reduced-motion preference disables Lenis.
@@ -75,7 +75,7 @@ Update `lib/portfolio.ts` for content. The public profile is the source of the d
 
 The greeting rotates a single hand around the wrist with a small overlap at the joint. Continuous scroll progress blends the three poses directly on a transparent canvas. CSS handles the studio lights and lower fade. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
 
-Edit the education, achievement cards and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. Confirm programming ratings before including them on the cards.
+Edit the education, achievement cards and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. The ratings and problem count are manually maintained.
 
 Lenis uses native document scrolling so the sticky Canvas and Framer Motion share the actual scroll position. Anchor navigation preserves the URL fragment and focuses its destination; the controller is disposed when unmounted.
 
