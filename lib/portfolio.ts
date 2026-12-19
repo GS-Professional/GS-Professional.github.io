@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Goru Sanjay',
   github: 'https://github.com/GS-Professional',
-  summary: 'I’m an M.Tech student at NITK Surathkal with a B.Tech from IIT (ISM) Dhanbad. I build software for students and developers, from campus discussion tools to automated code review.',
+  summary: 'I’m drawn to software engineering, agentic AI and mathematics. I’m especially curious about how AI agents make decisions, how we can check their reasoning and what it takes to build software people can rely on.',
   education: [
     { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', courses: ['Data Structures and Algorithms', 'Scalable Systems', 'Machine Learning', 'Probability, Statistics and Stochastic Processes', 'Linear Algebra'], cgpa: '8.95', period: '2026 – 2028 (expected)' },
     { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', courses: ['Computer Programming in C++ with Lab', 'Data Structures and Algorithms in C++', 'Probability and Statistics', 'Linear Algebra', 'Object-Oriented Programming in C++', 'Soft Computing', 'Computer Networks', 'Graph Algorithms'], cgpa: '7.00', period: '2021 – 2025' },
@@ -24,19 +24,19 @@ export const skills = [
 ];
 export const achievements = [
   { group: 'Competitive programming', cards: [
-    { title: 'Codeforces', mark: '1,341', accent: 'cyan', text: 'I reached a rating of 1,341 on Codeforces, competing in timed algorithm contests.' },
-    { title: 'LeetCode', mark: '1,610', accent: 'gold', text: 'I earned a LeetCode contest rating of 1,610 through competitive problem solving.' },
+    { title: 'Codeforces', art: 'contest', accent: 'cyan', text: 'I reached a rating of **1,341** in timed algorithm contests on Codeforces.' },
+    { title: 'LeetCode', art: 'editor', accent: 'gold', text: 'I earned a contest rating of **1,610** on LeetCode.' },
   ]},
   { group: 'Competitive exams', cards: [
-    { title: 'JEE Advanced', mark: '5,632', accent: 'purple', text: 'I earned a General category rank of 5,632 in JEE Advanced 2021.' },
-    { title: 'JEE Main', mark: '1,628', accent: 'blue', text: 'I secured an OBC category rank of 1,628 in JEE Main 2021.' },
+    { title: 'JEE Advanced', art: 'paper', accent: 'purple', text: 'I earned a General category rank of **5,632** in JEE Advanced 2021.' },
+    { title: 'JEE Main', art: 'test', accent: 'blue', text: 'I secured an OBC category rank of **1,628** in JEE Main 2021.' },
   ]},
   { group: 'Math olympiads', cards: [
-    { title: 'IOQM', mark: '2 years', accent: 'mint', text: 'I cleared the first stage of India’s mathematics olympiad programme in both 2017–18 and 2018–19.' },
-    { title: 'RMO', mark: '2018–19', accent: 'rose', text: 'I earned a place in the Regional Mathematical Olympiad, the proof-based second stage of India’s mathematics olympiad programme.' },
-    { title: 'AMTI · NMTC', mark: 'Top 1%', accent: 'coral', text: 'I cleared both rounds of AMTI’s National Mathematics Talent Contests and finished in the top 1% nationwide in 2016–17.' },
+    { title: 'IOQM', art: 'sheet', accent: 'mint', text: 'I cleared the first stage of India’s mathematics olympiad programme **two years in a row**, in 2017–18 and 2018–19.' },
+    { title: 'RMO', art: 'proof', accent: 'rose', text: 'In **2018–19**, I advanced to the Regional Mathematical Olympiad, where each solution requires a written proof.' },
+    { title: 'AMTI · NMTC', art: 'medal', accent: 'coral', text: 'I cleared **both rounds** of AMTI’s National Mathematics Talent Contests and finished in the **top 1%** nationwide in 2016–17.' },
   ]},
-];
+] as const;
 export const contacts = [
   { label: 'Email', value: '', prefix: 'mailto:' },
   { label: 'Mobile', value: '', prefix: 'tel:' },

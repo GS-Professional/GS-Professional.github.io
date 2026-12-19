@@ -1,0 +1,6 @@
+nta https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2022/02/2022021375.png
+oly https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/10/cropped-cropped-oly-logo-marron-e1792390236482-192x192.png
+am https://amtionline.com/img/logo/amti_logo.png
+jee https://jeeadv.ac.in/images/jee2027_logo.png
+leetcode https://assets.leetcode.com/static_assets/public/icons/favicon-96x96.png
+cficon https://codeforces.org/s/0/favicon-96x96.png

@@ -11,6 +11,7 @@ with sync_playwright() as p:
   page.on('response', lambda r: errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 else None)
   page.goto(os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4173/'), wait_until='networkidle')
   page.locator('canvas.is-ready').wait_for(timeout=10000)
+  assert page.locator('.hero-poster').evaluate("e=>getComputedStyle(e).visibility")=='hidden'
   page.locator('html.lenis').wait_for(timeout=10000)
   assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
   page.screenshot(path=f'/tmp/portfolio-{name}-hero.png')
@@ -65,6 +66,10 @@ with sync_playwright() as p:
   assert page.locator('.draft-note,.footer>span').count()==0
   assert '8.95/10' in page.locator('#about').inner_text()
   assert page.locator('.scroll-prompt').count()==0
+  assert '500+' in page.locator('.scene-final h2').inner_text()
+  assert 'agentic AI' in page.locator('#about').inner_text()
+  assert 'trade-offs' in page.locator('#projects').inner_text()
+  assert page.locator('.studio-orbits i').count()==3
   if mobile: page.locator('.menu-button').click()
   page.get_by_role('navigation').get_by_role('link',name='Projects').click()
   page.wait_for_function("document.activeElement.id==='projects'",timeout=6000)
@@ -76,7 +81,8 @@ with sync_playwright() as p:
   assert page.locator('#projects h3').all_text_contents()[0]=='CampusHive'
   assert page.locator('.edu li').count()==13
   assert 'over 500' in page.locator('.solved').inner_text()
-  assert page.locator('.result-art strong').all_text_contents()[:2]==['1,341','1,610']
+  assert page.locator('.result .project-copy strong').all_text_contents()[:4]==['1,341','1,610','5,632','1,628']
+  assert not any(c.isdigit() for c in page.locator('#achievements').evaluate("e=>Array.from(e.querySelectorAll('.result-art'),n=>n.textContent).join('')"))
   page.locator('.project-details summary').first.click()
   assert page.locator('.project-details').first.get_attribute('open') is not None
   if mobile:
@@ -104,8 +110,9 @@ with sync_playwright() as p:
  assert page.locator('.scroll-film').evaluate('(e)=>e.offsetHeight')<=850
  assert not page.locator('html.lenis').count()
  assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
- assert page.locator('.scene-middle').count()==0
+ assert page.locator('.scene-middle,.studio-orbits').count()==0
  page.locator('canvas.is-ready').wait_for(timeout=10000)
+ assert page.locator('.hero-poster').evaluate("e=>getComputedStyle(e).visibility")=='hidden'
  assert page.locator('canvas').get_attribute('data-wave')=='0'
  page.wait_for_timeout(500)
  assert page.locator('canvas').get_attribute('data-wave')=='0'

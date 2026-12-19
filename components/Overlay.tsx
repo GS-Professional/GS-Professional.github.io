@@ -17,8 +17,8 @@ export default function Overlay({progress, reduced, chapter}: {progress: MotionV
         <p>I’m studying Computational and Data Science and expect to graduate in 2028. I’m looking for software engineering roles.</p>
       </motion.div>
       <motion.div className="scene scene-final" style={{opacity: opacity2, y: y2}} aria-hidden={chapter !== 2}>
-        <h2>AI for<br/><em>code review.</em></h2>
-        <p>I built a Python tool that checks AI review comments against changed lines, related code and tests before a developer publishes them.</p>
+        <h2>500+<br/><em>problems solved.</em></h2>
+        <p>Competitive programming taught me to look for patterns, compare algorithms and test the edge cases that can break a solution.</p>
       </motion.div>
     </>}
   </div>;

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { useScroll, useMotionValueEvent, useReducedMotion, type MotionValue } from 'framer-motion';
+import { motion, useTransform, useScroll, useMotionValueEvent, useReducedMotion, type MotionValue } from 'framer-motion';
 import { AVATAR_ASSETS, smooth, avatarRect, frameForProgress, sceneMix, waveSway, type Scene } from '@/lib/frames';
 import { renderAvatar } from '@/lib/avatar-motion';
 import Overlay from './Overlay';
@@ -96,6 +96,11 @@ export default function ScrollyCanvas() {
   const region = useRef<HTMLElement>(null);
   const reduced = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: region, offset: ['start start', 'end end'] });
+  // The rings expand as a pose clears and contract around the next one.
+  const rotation = useTransform(scrollYProgress, [0,1], [-24,126]);
+  const stops = [0,.16,.25,.34,.53,.64,.75,1];
+  const orbitScale = useTransform(scrollYProgress, stops, [1,1.02,1.25,1,.98,1.25,1,1.08]);
+  const orbitOpacity = useTransform(scrollYProgress, stops, [.55,.55,1,.5,.5,1,.6,.65]);
   const [chapter, setChapter] = useState(0);
   useMotionValueEvent(scrollYProgress, 'change', p => {
     const next = p < .20 ? 0 : p < .57 ? 1 : 2;
@@ -104,6 +109,10 @@ export default function ScrollyCanvas() {
   return <section id="home" ref={region} className="scroll-film" aria-label="Introduction">
     <div className="film-sticky">
       <div className="hero-poster" role="img" aria-label="Stylized 3D avatar of Goru Sanjay greeting the viewer" />
+      {!reduced && <motion.div aria-hidden="true" className="studio-orbits"
+        style={{rotate:rotation, scale:orbitScale, opacity:orbitOpacity}}>
+        <i/><i/><i/>
+      </motion.div>}
       <Canvas progress={scrollYProgress} reduced={reduced}/>
       <div className="film-shade" aria-hidden="true"/>
       <div className="film-vignette" aria-hidden="true"/>

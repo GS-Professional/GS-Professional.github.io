@@ -15,7 +15,7 @@ function ProjectArt({ artwork }: { artwork: Artwork }) {
 
 export default function Projects(){
   return <section id="projects" className="section wrap">
-    <div className="section-heading"><div><div className="eyebrow">Personal projects</div><h2>A few things<br/>I’ve <em>built.</em></h2></div><p>I learn by building. These projects taught me how to keep a shared canvas in sync, protect private conversations and check AI-generated feedback. Each links to its source code.</p></div>
+    <div className="section-heading"><div><div className="eyebrow">Personal projects</div><h2>A few things<br/>I’ve <em>built.</em></h2></div><p>I learn by building. Each project has taught me to break down complex problems, weigh trade-offs and write code that’s easier to test and maintain. Explore the source code for each one below.</p></div>
     <div className="projects-grid">
       {projects.map(project=><article className="project" key={project.repo}>
         <a className="art-link" href={'https://github.com/GS-Professional/'+project.repo} aria-label={'View '+project.title+' repository'}><ProjectArt artwork={project.artwork}/><span className="project-arrow" aria-hidden="true"><span className="arrow-ne"/></span></a>

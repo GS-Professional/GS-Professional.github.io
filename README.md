@@ -94,3 +94,5 @@ python scripts/browser-smoke.py
 ```
 
 It checks desktop (1440×900), phone (390×844), and compact phone (360×640) sizes; Lenis wheel smoothing, scroll-linked frame indices, responsive overflow, smooth anchor navigation, expandable project details, reduced motion, and browser errors.
+
+The seven achievement illustrations are original compositions. The platform and organizer marks are stored in `public/marks/`, with the original image URLs in `sources.txt`. These illustrations are not score reports or certificates.

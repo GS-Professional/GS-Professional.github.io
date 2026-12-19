@@ -1,3 +1,4 @@
+import AchievementArt from '@/components/AchievementArt';
 import Header from '@/components/Header';
 import ScrollyCanvas from '@/components/ScrollyCanvas';
 import Projects from '@/components/Projects';
@@ -28,11 +29,11 @@ export default function Home(){
             <h3>{group}</h3>
             {group==='Competitive programming' && <p className="solved">I’ve solved <strong>over 500 programming problems</strong> across Codeforces, LeetCode and other platforms.</p>}
             <div className="result-grid">
-              {cards.map(({title,mark,accent,text})=><article key={title} className={'project result '+accent}>
-                <div className="result-art" aria-hidden="true"><strong>{mark}</strong>
-                  <div className="rings">{Array.from({length:9},(_,i)=><i key={i} style={{transform:'rotate('+(i*14)+'deg)'}}/>)}</div>
+              {cards.map(({title,art,accent,text})=><article key={title} className={'project result '+accent}>
+                <AchievementArt art={art}/>
+                <div className="project-copy"><h4>{title}</h4>
+                  <p>{text.split('**').map((part,i)=>i%2 ? <strong key={i}>{part}</strong> : part)}</p>
                 </div>
-                <div className="project-copy"><h4>{title}</h4><p>{text}</p></div>
               </article>)}
             </div>
           </div>)}
