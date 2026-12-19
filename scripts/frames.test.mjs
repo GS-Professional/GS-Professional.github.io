@@ -45,20 +45,18 @@ test('avatar placement keeps head and hand within the visual area', () => {
     } else assert.ok(a.x+a.width/2>w*.65);
   }
 });
-test('two scene transitions are continuous, bounded and reversible', () => {
-  const {sceneMix}=moduleExports;
-  assert.deepEqual(sceneMix(0),{from:0,to:0,mix:0});
-  assert.deepEqual(sceneMix(.42),{from:1,to:1,mix:0});
-  assert.deepEqual(sceneMix(1),{from:2,to:2,mix:0});
-  assert.ok(Math.abs(sceneMix(.25).mix-.5)<1e-8);
-  assert.ok(Math.abs(sceneMix(.64).mix-.5)<1e-8);
-  for(const [lo,hi] of [[.16,.3399],[.53,.7499]]){
-    let last=0;
-    for(let i=0;i<100;i++){
-      const p=lo+(hi-lo)*i/99, v=sceneMix(p).mix;
-      assert.ok(v>=last-1e-8&&v>=0&&v<=1);last=v;
-    }
-    assert.ok(last>.999);
+test('one reversible transition leads to the campus', () => {
+  const {sceneMix,approach}=moduleExports;
+  assert.equal(sceneMix(0),0);
+  assert.ok(Math.abs(sceneMix(.27)-.5)<1e-8);
+  assert.equal(sceneMix(.4),1);
+  assert.equal(sceneMix(1),1);
+  const steps=Array.from({length:101},(_,i)=>approach(i/100));
+  assert.equal(new Set(steps.map(x=>x.frame)).size,8);
+  assert.equal(steps.at(-1).opacity,0);
+  for(let i=1;i<steps.length;i++){
+    assert.ok(steps[i].height<=steps[i-1].height);
+    assert.ok(steps[i].feet<=steps[i-1].feet);
   }
 });
 test('greeting alternates the wave direction and then rests', () => {

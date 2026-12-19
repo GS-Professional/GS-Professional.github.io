@@ -44,19 +44,13 @@ with sync_playwright() as p:
   page.screenshot(path=f'/tmp/portfolio-{name}-mid.png')
   assert 33<=int(mid)<=42,mid
   assert page.locator('canvas').get_attribute('data-scene')=='1'
-  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.65)")
-  page.wait_for_function("document.querySelector('canvas').dataset.transition==='1-2'")
-  page.screenshot(path=f'/tmp/portfolio-{name}-transition-2.png')
-  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
-  page.wait_for_timeout(950)
+  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.94)")
+  page.wait_for_function("Number(document.querySelector('canvas').dataset.frame)>80")
   end=page.locator('canvas').get_attribute('data-frame')
-  assert 76<=int(end)<=86,end
-  assert page.locator('canvas').get_attribute('data-scene')=='2'
+  assert page.locator('canvas').get_attribute('data-scene')=='1'
   page.screenshot(path=f'/tmp/portfolio-{name}-end.png')
-  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.42)")
-  page.wait_for_function("document.querySelector('canvas').dataset.scene==='1' && document.querySelector('canvas').dataset.transition==='none'")
-  page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
-  page.wait_for_function("document.querySelector('canvas').dataset.scene==='2' && document.querySelector('canvas').dataset.transition==='none'")
+  page.evaluate('window.scrollTo(0,0)')
+  page.wait_for_function("document.querySelector('canvas').dataset.scene==='0'")
   assert not page.locator('.skip-film,.chapter-track,.hero-actions,.nav-github').count()
   assert page.locator('h1').inner_text().split()==['Hi,','Sanjay','here.']
   assert page.locator('#contact a').count()==1
@@ -66,10 +60,10 @@ with sync_playwright() as p:
   assert page.locator('.draft-note,.footer>span').count()==0
   assert '8.95/10' in page.locator('#about').inner_text()
   assert page.locator('.scroll-prompt').count()==0
-  assert '500+' in page.locator('.scene-final h2').inner_text()
+  assert page.locator('.scene-final').count()==0
   assert 'agentic AI' in page.locator('#about').inner_text()
   assert 'trade-offs' in page.locator('#projects').inner_text()
-  assert page.locator('.studio-orbits i').count()==3
+  assert 'Android APKs' in page.locator('.interests').inner_text()
   if mobile: page.locator('.menu-button').click()
   page.get_by_role('navigation').get_by_role('link',name='Projects').click()
   page.wait_for_function("document.activeElement.id==='projects'",timeout=6000)

@@ -20,7 +20,7 @@ export default function Home(){
               <ul>{e.courses.map(course=><li key={course}>{course}</li>)}</ul></div>)}</div>
             <div className="focus-panel"><h3>Technical skills</h3>
               {skills.map(([label,value])=><div className="focus-row" key={label}><h4>{label}</h4><p>{value}</p></div>)}
-              <div className="focus-row interests"><h4>Beyond the keyboard</h4><p>In my free time, I play cricket and carrom.</p></div></div>
+              <div className="focus-row interests"><h4>Beyond the keyboard</h4><p>I enjoy cricket, carrom and reverse engineering Android APKs to spot trackers.</p></div></div>
           </div>
         </section>
         <section id="achievements" className="section achievements wrap" aria-labelledby="achievement-title">

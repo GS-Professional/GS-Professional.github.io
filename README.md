@@ -6,13 +6,13 @@ This design is an independent branch. It does not overwrite the production site 
 
 ## Experience
 
-- Scroll through a cinematic introduction with three changing text overlays. The scroll region spans 3.4 viewport heights.
+- Scroll through a cinematic introduction with two scenes. The scroll region spans 2.6 viewport heights.
 - Use the navigation to jump to personal projects, education and skills, achievements or contact details.
 - Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
 - Lenis smooths wheel scrolling and section navigation without transforming the document. Touch swipes, keyboard and scrollbar retain native behavior; reduced-motion preference disables Lenis.
 
-The hero uses three original transparent, stylized 3D-rendered avatar poses inspired by the owner-supplied portrait: greeting, coding, and presenting an animated network globe. The live animation composites these assets on canvas; it is not a fully rigged 3D character mesh or recorded video. The project-card illustrations are conceptual UI graphics, not product screenshots.
+The greeting uses an animated avatar and a graphite background. Scroll to follow a rear-view walk cycle toward a stylized rendering of NITK Surathkal based on a [campus reference](https://collegedunia.com/university/25620-national-institute-of-technology-nitk-surathkal/gallery). The project-card illustrations are conceptual UI graphics, not product screenshots.
 
 ## Architecture
 
@@ -39,8 +39,8 @@ flowchart TD
 | `components/Projects.tsx` | Linked project cards and expandable technical details |
 | `lib/portfolio.ts` | Profile, public repositories, education and technical interests |
 | `lib/frames.ts` | Pure frame mapping, scene timing, easing and avatar placement |
-| `lib/avatar-motion.ts` | Articulated hand wave, animated code panel, projected 3D network sphere |
-| `public/sequence/` | Three optimized transparent avatar poses |
+| `lib/avatar-motion.ts` | Hand wave and campus walk cycle |
+| `public/sequence/` | Graphite background, waving avatar, campus and walking frames |
 | `docs/` | Prebuilt GitHub Pages-compatible static deployment |
 
 ## Run locally
@@ -73,7 +73,7 @@ To preview as the published user site, select **Settings → Pages → Deploy fr
 
 Update `lib/portfolio.ts` for content. The public profile is the source of the display name and education; project descriptions are based on each repository's README. The design deliberately excludes private repositories and unverified employment, metrics, or contact details.
 
-The greeting rotates a single hand around the wrist with a small overlap at the joint. Continuous scroll progress blends the three poses directly on a transparent canvas. CSS handles the studio lights and lower fade. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
+The greeting rotates a single hand around the wrist with a small overlap at the joint. Scroll progress controls the transition, camera push and eight-frame walk. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
 
 Edit the education, achievement cards and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. The ratings and problem count are manually maintained.
 

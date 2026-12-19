@@ -1,8 +1,8 @@
-// Scroll maps to three illustrated poses, while local motion runs independently.
+// Scroll maps to two scenes, while local motion runs independently.
 export const AVATAR_ASSETS = [
   '/sequence/avatar-greet.webp',
-  '/sequence/avatar-build.webp',
-  '/sequence/avatar-focus.webp',
+  '/sequence/campus.webp',
+  '/sequence/walk.webp',
 ] as const;
 export const FRAME_COUNT = 90;
 export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
@@ -13,15 +13,21 @@ export function cover(sw: number, sh: number, dw: number, dh: number, zoom = 1, 
   const width = sw * scale, height = sh * scale;
   return { x: (dw - width) * anchorX, y: (dh - height) * anchorY, width, height };
 }
-export type Scene = 0 | 1 | 2;
-export type SceneMix = { from: Scene; to: Scene; mix: number; };
-export function sceneMix(progress: number): SceneMix {
-  const p = clamp(progress);
-  if (p < .16) return { from: 0, to: 0, mix: 0 };
-  if (p < .34) return { from: 0, to: 1, mix: smooth((p - .16) / .18) };
-  if (p < .53) return { from: 1, to: 1, mix: 0 };
-  if (p < .75) return { from: 1, to: 2, mix: smooth((p - .53) / .22) };
-  return { from: 2, to: 2, mix: 0 };
+export function sceneMix(progress:number) {
+  return smooth((progress-.16)/.22);
+}
+
+// Map distance, gait and perspective to one reversible scroll position.
+export function approach(progress:number) {
+  const t = clamp((progress-.34)/.63);
+  const distance = 1 - (1-t)/(1+1.6*t);
+  return {
+    frame: Math.floor(t*32)%8,
+    distance,
+    height: .37-.30*distance,
+    feet: .963-.216*distance-.038*smooth((t-.67)/.32),
+    opacity: 1-smooth((t-.91)/.09),
+  };
 }
 // 3 waves followed by a brief resting beat; swaying is limited to the hand.
 export function waveSway(seconds: number) {
