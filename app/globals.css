@@ -327,13 +327,20 @@ html.lenis{scroll-behavior:auto!important}
 }
 
 .film-sticky{background:#090b11}
-.graphite{position:absolute;inset:0;background:url('/sequence/graphite.webp') 55% center/cover no-repeat;pointer-events:none}
+.coast{position:absolute;inset:0;background:url('/sequence/coast.webp') 55% center/cover no-repeat;pointer-events:none}
 .hero-poster{background:url('/sequence/avatar-greet.webp') 94% 9%/min(53vw,87vh) auto no-repeat}
-.film-shade{background:linear-gradient(90deg,#06080edb,transparent 64%),linear-gradient(0deg,#080a10,transparent 13%)}
-.scroll-film{height:260svh}
+.film-shade{background:linear-gradient(90deg,#08132db0,transparent 58%),linear-gradient(0deg,#080a10,transparent 13%)}
+.scroll-film{height:300svh}
 @media(max-aspect-ratio:17/20),(max-width:650px){
  .hero-poster{background-position:center 8%;background-size:min(94vw,58svh) auto}
  .film-shade{background:linear-gradient(0deg,#080a10 3%,transparent 41%)}
- .graphite{background-position:76% center}
+ .coast{background-position:40% center}
 }
 @media(prefers-reduced-motion:reduce){.scroll-film{height:100svh}}
+
+.scene-intro h1{text-shadow:0 3px 30px #07163466}
+.scene-intro .hero-period{color:#ffad65}
+@media(max-aspect-ratio:17/20),(max-width:650px){
+ .coast{background-position:42% 45%}
+ .film-shade{background:linear-gradient(0deg,#080a10 0%,#060e2094 28%,transparent 52%)}
+}

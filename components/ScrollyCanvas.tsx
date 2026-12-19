@@ -42,7 +42,7 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
       context.clearRect(0,0,width,height);
       if(stage>0){
         drawCampus(context,images[1],images[2],width,height,base.compact,p);
-        // Feather only the edges of the campus plate into the graphite backdrop.
+        // Feather only the edges of the campus plate into the coast backdrop.
         context.save();
         context.globalCompositeOperation='destination-in';
         const edge=context.createLinearGradient(0,0,0,height);
@@ -114,8 +114,8 @@ export default function ScrollyCanvas() {
   const region = useRef<HTMLElement>(null);
   const reduced = !!useReducedMotion();
   const { scrollYProgress } = useScroll({ target: region, offset: ['start start', 'end end'] });
-  const drift=useTransform(scrollYProgress,[0,.4,1],[1,1.12,1.17]);
-  const backdrop=useTransform(scrollYProgress,[0,.16,.4,1],[1,1,.24,.15]);
+  const drift=useTransform(scrollYProgress,[0,.4,1],[1,1.06,1.1]);
+  const backdrop=useTransform(scrollYProgress,[0,.16,.4,1],[1,1,0,0]);
   const [chapter, setChapter] = useState(0);
   useMotionValueEvent(scrollYProgress, 'change', p => {
     const next = p < .27 ? 0 : 1;
@@ -123,7 +123,7 @@ export default function ScrollyCanvas() {
   });
   return <section id="home" ref={region} className="scroll-film" aria-label="Introduction">
     <div className="film-sticky">
-      <motion.div aria-hidden="true" className="graphite" style={{scale:reduced?1:drift,opacity:reduced?1:backdrop}}/>
+      <motion.div aria-hidden="true" className="coast" style={{scale:reduced?1:drift,opacity:reduced?1:backdrop}}/>
       <div className="hero-poster" role="img" aria-label={chapter===0?'Sanjay waving hello':'Sanjay walking towards the entrance of NITK Surathkal at dusk'} />
       <Canvas progress={scrollYProgress} reduced={reduced}/>
       <div className="film-shade" aria-hidden="true"/>

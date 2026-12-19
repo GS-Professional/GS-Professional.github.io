@@ -24,28 +24,63 @@ export function drawWave(ctx:CanvasRenderingContext2D,img:HTMLImageElement,r:Ava
 }
 
 
-// Keep the doorway fixed in world space as the camera advances.
+// The two 24px glass panels sit between the fixed transom and the top step.
+export const entrance = { left:603, top:831, width:48, height:67 };
+
+function drawHall(ctx:CanvasRenderingContext2D){
+  const light=ctx.createLinearGradient(0,831,0,898);
+  light.addColorStop(0,'#ffc361'); light.addColorStop(.42,'#92502d');
+  light.addColorStop(.72,'#542d26'); light.addColorStop(1,'#ffc16a');
+  ctx.fillStyle=light; ctx.fillRect(603,831,48,67);
+  ctx.fillStyle='#ffcf80';ctx.fillRect(617,851,20,30);
+  ctx.fillStyle='#fff4bb';
+  for(let i=0;i<3;i++)ctx.fillRect(615+i*3,835+i*6,24-i*6,1.5);
+  for(const side of [-1,1]){
+    ctx.fillStyle='#582719';
+    for(const x of [13,19])ctx.fillRect(626+side*x,860-x,2,12+x);
+    ctx.strokeStyle='#ffe2a789';ctx.lineWidth=.65;
+    ctx.beginPath();ctx.moveTo(627+side*24,898);ctx.lineTo(627+side*7,881);ctx.stroke();
+  }
+}
+
+function drawDoors(ctx:CanvasRenderingContext2D, campus:HTMLImageElement, open:number){
+  const {left,top,width,height}=entrance;
+  ctx.save();
+  ctx.beginPath();ctx.rect(left,top,width,height);ctx.clip();
+  const half=width/2;
+  for(const side of [-1,1]){
+    const x=side<0?left:left+half;
+    ctx.drawImage(campus,x,top,half,height,x+side*half*open,top,half,height);
+  }
+  ctx.restore();
+}
+
 export function drawCampus(ctx: CanvasRenderingContext2D, campus: HTMLImageElement,
   walker: HTMLImageElement, w:number, h:number, compact:boolean, progress:number) {
   const walk=approach(progress);
-  const size=(compact ? Math.min(h*.62,w*1.38) : Math.min(h*1.13,w*.98))*(1+.12*walk.distance);
+  const size=(compact ? Math.min(h*.62,w*1.38) : Math.min(h*1.13,w*.98))*walk.zoom;
   const cx=w*(compact?.5:.712);
-  const door=compact ? Math.min(h*.455,h*.052+size*.715) : h*.655;
-  const left=cx-size/2, top=door-size*.715;
+  const door=compact ? Math.min(h*.445,h*.052+size*.715) : h*.655;
   ctx.save();
-  ctx.translate(left,top);
-  ctx.scale(size,size);
-  ctx.drawImage(campus,0,0,1,1);
-  const x=.5+.095*(1-walk.distance);
-  const y=walk.feet, height=walk.height;
+  ctx.translate(cx,door);
+  ctx.scale(size/1254,size/1254);
+  ctx.translate(-627,-898);
+  ctx.drawImage(campus,0,0,1254,1254);
+  drawHall(ctx);
+  if(!walk.inside)drawDoors(ctx,campus,walk.opening);
+  ctx.save();
+  if(walk.inside){
+    ctx.beginPath();ctx.rect(603,831,48,67);ctx.clip();
+  }
   const cell=walker.naturalWidth/4;
   const col=walk.frame%4,row=Math.floor(walk.frame/4);
-  ctx.globalAlpha=walk.opacity;
+  const {height,x,feet}=walk;
+  ctx.translate(x,feet);
   ctx.fillStyle='#11091980';
-  ctx.beginPath();ctx.ellipse(x,y,height*.22,height*.027,0,0,Math.PI*2);ctx.fill();
-  ctx.translate(x,y);
-  // Mirror the second stride so the planted foot alternates.
+  ctx.beginPath();ctx.ellipse(0,0,height*.20,height*.022,0,0,Math.PI*2);ctx.fill();
   if(row)ctx.scale(-1,1);
-  ctx.drawImage(walker,col*cell+2,row*cell+1,cell-4,cell-2,-height/2,-height,height,height);
+  ctx.drawImage(walker,col*cell+2,row*cell+1,cell-4,cell-2,-height/2,-height*.985,height,height);
+  ctx.restore();
+  if(walk.inside)drawDoors(ctx,campus,walk.opening);
   ctx.restore();
 }

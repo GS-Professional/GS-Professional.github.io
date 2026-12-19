@@ -19,14 +19,19 @@ export function sceneMix(progress:number) {
 
 // Map distance, gait and perspective to one reversible scroll position.
 export function approach(progress:number) {
-  const t = clamp((progress-.34)/.63);
-  const distance = 1 - (1-t)/(1+1.6*t);
+  const road = clamp((progress-.33)/.32);
+  const distance = 1 - (1-road)/(1+1.55*road);
+  const stairs = clamp((progress-.65)/.15);
+  const inside = clamp((progress-.8)/.17);
+  const opening = smooth((progress-.65)/.12) * (1-smooth((progress-.91)/.085));
+  // World coordinates are in pixels on the 1254px campus illustration.
   return {
-    frame: Math.floor(t*32)%8,
-    distance,
-    height: .37-.30*distance,
-    feet: .963-.216*distance-.038*smooth((t-.67)/.32),
-    opacity: 1-smooth((t-.91)/.09),
+    frame: Math.floor(road*28+stairs*12+inside*12)%8,
+    zoom: 1 + .2*distance + 1.57*smooth((progress-.52)/.39),
+    x: 627+99*(1-distance),
+    feet: 1200-260*distance-42*stairs-16*inside,
+    height: 410-349*distance-11*stairs-21*inside,
+    inside: inside>0, opening,
   };
 }
 // 3 waves followed by a brief resting beat; swaying is limited to the hand.

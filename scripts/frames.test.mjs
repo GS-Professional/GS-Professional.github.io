@@ -53,7 +53,16 @@ test('one reversible transition leads to the campus', () => {
   assert.equal(sceneMix(1),1);
   const steps=Array.from({length:101},(_,i)=>approach(i/100));
   assert.equal(new Set(steps.map(x=>x.frame)).size,8);
-  assert.equal(steps.at(-1).opacity,0);
+  assert.equal(approach(.65).opening,0);
+  assert.equal(approach(.8).opening,1);
+  assert.equal(approach(.8).feet,898);
+  assert.equal(steps.at(-1).opening,0);
+  assert.ok(steps.at(-1).inside);
+  for(const step of steps.filter(x=>x.inside)){
+    assert.ok(step.feet-step.height>831 && step.feet<=898);
+    assert.ok(step.x-step.height*.2>603 && step.x+step.height*.2<651);
+    assert.ok(step.height<67*.76);
+  }
   for(let i=1;i<steps.length;i++){
     assert.ok(steps[i].height<=steps[i-1].height);
     assert.ok(steps[i].feet<=steps[i-1].feet);
