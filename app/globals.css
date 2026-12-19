@@ -180,3 +180,35 @@ h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.07em}
 html.lenis{scroll-behavior:auto!important}
 
 @media(max-aspect-ratio: 17/20){.hero-poster{background-size:min(94vw,58vh) auto,cover,cover,cover;background-position:center 8%,center,center,center}}
+
+/* Static studio lighting stays outside the animation loop. */
+.scroll-film{height:340svh}
+.film-sticky{background:radial-gradient(ellipse 39% 62% at 90% 50%,#a64f31,transparent 92%),radial-gradient(ellipse 54% 72% at 58% 35%,#234585,transparent 92%),#080a13}
+.hero-poster:has(+.is-ready){visibility:hidden}
+.hero-canvas.is-ready{filter:brightness(1.055)}
+.scene-intro{margin:0;translate:0 -50%;max-width:60%}
+.scene h1{font-size:min(8.4vw,8rem);line-height:.98}
+.hero-last{white-space:nowrap}
+.achievements{margin-top:54px}
+.achievements h3{font:600 clamp(1.8rem,3.5vw,3rem)/1.1 var(--display);letter-spacing:-.05em}
+.draft-note{font-size:14px;color:var(--orange);margin:10px 0 24px}
+.achievements dl>div{display:grid;grid-template-columns:32% 1fr;gap:20px;border-top:1px solid var(--line);padding:22px 0}
+.achievements dt{font-weight:700}
+.achievements dd{line-height:1.65;color:#c6c9d3;font-size:15px}
+.connections{display:flex;flex-wrap:wrap;gap:20px 32px;margin-top:32px;align-items:baseline}
+.connections>a,.connections>span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.connections>a{color:var(--orange)}
+.connections>a:hover{text-decoration:underline}
+.connections>span{flex-direction:column;align-items:start;color:#d6d7de}
+.connections small{font-size:11px;color:var(--muted)}
+@media(max-aspect-ratio:17/20),(max-width:650px){
+ .film-sticky{background:radial-gradient(ellipse 55% 40% at 93% 33%,#92462e,transparent),radial-gradient(ellipse 75% 52% at 31% 26%,#244985,transparent),#080a13}
+ .scene,.scene-intro{top:69%;bottom:auto;translate:0 -40%;max-width:100%;margin:0}
+ .scene h1{font-size:min(16vw,10svh)}
+ .scene h2{font-size:min(12.4vw,7.4svh)}
+ .scene p{margin-top:14px;max-width:90%;font-size:clamp(13px,2.1svh,18px)}
+ .film-shade{background:linear-gradient(0deg,#080a10,transparent 43%)}
+ .achievements dl>div{grid-template-columns:1fr;gap:6px}
+ .connections{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-film{height:100svh}}

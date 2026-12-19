@@ -3,8 +3,8 @@ export const profile = {
   github: 'https://github.com/GS-Professional',
   summary: 'I’m interested in software engineering, artificial intelligence, and the intersection of mathematics and computing. I build projects to explore how ideas become useful, reliable software.',
   education: [
-    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', period: '2026 – 2028 (expected)' },
-    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', period: '2021 – 2025' },
+    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', cgpa: '8.95', period: '2026 – 2028 (expected)' },
+    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', cgpa: '7.00', period: '2021 – 2025' },
   ],
 };
 export type Artwork = 'review' | 'memory' | 'board' | 'quiz';
@@ -19,4 +19,16 @@ export const focus = [
   { title: 'Software engineering', detail: 'Algorithms, system design, real-time applications, and maintainable software.' },
   { title: 'Applied AI', detail: 'Machine learning, LLM-based systems, evaluation, and agentic workflows.' },
   { title: 'Computational foundations', detail: 'Mathematics, data science, and the principles behind reliable models.' },
+];
+
+export const achievements = [
+  ['Competitive programming', 'I solved over 500 problems across coding platforms and reached ratings of 1,452 (Specialist) on Codeforces and 1,640 on LeetCode.'],
+  ['LeetCode Biweekly Contest 133', 'I placed 286th among 37,915 participants.'],
+  ['Mathematics olympiads', 'I qualified for the Indian Olympiad Qualifier in Mathematics (IOQM) in 2017–18 and 2018–19 and the Regional Mathematical Olympiad (RMO) in 2018–19.'],
+  ['AMTI Mathematics Competition', 'I ranked in the top 1% nationally in 2016–17.'],
+];
+export const contacts = [
+  { label: 'Email', value: '', prefix: 'mailto:' },
+  { label: 'Mobile', value: '', prefix: 'tel:' },
+  { label: 'LinkedIn', value: '', prefix: '' },
 ];

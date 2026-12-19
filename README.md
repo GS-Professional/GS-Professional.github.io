@@ -6,8 +6,8 @@ This design is an independent branch. It does not overwrite the production site 
 
 ## Experience
 
-- Scroll through a cinematic introduction with three changing text overlays. The desktop film occupies 500 viewport heights; mobile uses a shorter sequence.
-- Jump directly to selected projects, education, and focus areas through the navigation or **Skip to work** link.
+- Scroll through a cinematic introduction with three changing text overlays. The scroll region spans 3.4 viewport heights.
+- Jump directly to selected projects, education, and focus areas through the navigation or **Scroll to explore** link.
 - Open each repository or expand its technical highlights. All four projects are publicly listed on GitHub.
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
 - Lenis smooths wheel scrolling and section navigation without transforming the document. Touch swipes, keyboard and scrollbar retain native behavior; reduced-motion preference disables Lenis.
@@ -22,7 +22,7 @@ flowchart TD
     A --> C["Sticky scroll region"]
     C --> K["Lenis document scroll"]
     K --> D["Framer Motion scroll progress"]
-    D --> E["90-step frame index"]
+    D --> E["Continuous scene blending"]
     E --> F["Canvas renderer"]
     G["Preloaded 3D-rendered avatar poses"] --> F
     D --> H["Parallax text overlays"]
@@ -73,7 +73,9 @@ To preview as the published user site, select **Settings → Pages → Deploy fr
 
 Update `lib/portfolio.ts` for content. The public profile is the source of the display name and education; project descriptions are based on each repository's README. The design deliberately excludes private repositories and unverified employment, metrics, or contact details.
 
-The greeting avatar waves using an articulated hand-only canvas deformation while the body remains still apart from gentle idle movement. Scroll progress blends into a laptop scene, then an AI scene with a continuously rotating, 3D-projected network globe. Soft complementary light-wipe masks make both transitions reversible and smooth. The 90 logical scroll positions control the chapter sequence while local animation runs independently at about 30 fps; it pauses when the stage is not visible. Reduced-motion mode displays a static greeting pose. Replace the three WebP avatar assets if redesigning the character, updating motion anchors as needed.
+The greeting rotates a single hand around the wrist with a small overlap at the joint. Continuous scroll progress blends the three poses directly on a transparent canvas. CSS handles the studio lights and lower fade. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
+
+Edit the education, provisional achievements and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. Verify the résumé figures before removing the draft notice in `app/page.tsx`.
 
 Lenis uses native document scrolling so the sticky Canvas and Framer Motion share the actual scroll position. Anchor navigation preserves the URL fragment and focuses its destination; the controller is disposed when unmounted.
 

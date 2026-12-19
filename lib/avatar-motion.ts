@@ -1,4 +1,4 @@
-import { smooth, waveSway, type Scene, type AvatarRect } from './frames';
+import { waveSway, type Scene, type AvatarRect } from './frames';
 
 type Point = { x:number; y:number; z:number };
 const TAU = Math.PI * 2;
@@ -18,30 +18,26 @@ function aura(ctx:CanvasRenderingContext2D,x:number,y:number,r:number,color:stri
   ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
 }
 
-/**
- * The greeting sprite is split at a transparent boundary. Only its hand and
- * upper wrist are sheared in narrow bands; the body, face and sleeve are fixed.
- * Gradual displacement goes to zero at the lower edge, so there is no joint seam.
- */
+/** Cut through the wrist only. The overlapping joint stays covered during rotation. */
 export function drawWave(ctx:CanvasRenderingContext2D,img:HTMLImageElement,r:AvatarRect,time:number){
-  const sw=img.naturalWidth,sh=img.naturalHeight;
-  const left=Math.round(sw*.63),joint=Math.round(sh*.57),amp=sw*.048*waveSway(time);
-  const shift=(y:number)=>amp*smooth(Math.max(0,Math.min(1,(joint-y)/(sh*.31))));
+  const angle = .145 * waveSway(time);
+  if (!angle) { ctx.drawImage(img,r.x,r.y,r.width,r.height); return; }
   ctx.save();
   ctx.translate(r.x,r.y);
-  ctx.scale(r.width/sw,r.height/sh);
-  // These rectangles cover the fixed part of the source exactly once.
-  ctx.drawImage(img,0,0,left,sh,0,0,left,sh);
-  ctx.drawImage(img,left,joint,sw-left,sh-joint,left,joint,sw-left,sh-joint);
-  const bands=24;
-  for(let i=0;i<bands;i++){
-    const a=Math.floor(joint*i/bands), b=Math.floor(joint*(i+1)/bands);
-    const slope=(shift(b)-shift(a))/(b-a), intercept=shift(a)-slope*a;
-    ctx.save();
-    ctx.transform(1,0,slope,1,intercept,0);
-    ctx.drawImage(img,left,a,sw-left,b-a,left,a,sw-left,b-a);
-    ctx.restore();
-  }
+  ctx.scale(r.width/480,r.height/480);
+  // The diagonal follows transparent space between the thumb and shoulder.
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0,0); ctx.lineTo(302,0); ctx.lineTo(302,211);
+  ctx.lineTo(365,254); ctx.lineTo(480,254); ctx.lineTo(480,480);
+  ctx.lineTo(0,480); ctx.closePath(); ctx.clip();
+  ctx.drawImage(img,0,0,480,480);
+  ctx.restore();
+  ctx.translate(400,253); ctx.rotate(angle); ctx.translate(-400,-253);
+  ctx.beginPath();
+  ctx.moveTo(302,0); ctx.lineTo(480,0); ctx.lineTo(480,261);
+  ctx.lineTo(423,261); ctx.lineTo(420,267); ctx.lineTo(383,267); ctx.lineTo(376,261); ctx.lineTo(365,261); ctx.lineTo(302,211); ctx.closePath(); ctx.clip();
+  ctx.drawImage(img,0,0,480,480);
   ctx.restore();
 }
 
@@ -53,11 +49,12 @@ function drawCode(ctx:CanvasRenderingContext2D,r:AvatarRect,t:number){
   aura(ctx,w*.5,h*.5,w*.95,'#5eb7ff18');
   ctx.fillStyle='#0a1629c9';ctx.strokeStyle='#91dcff65';ctx.lineWidth=Math.max(1,r.width*.0018);
   ctx.beginPath();ctx.roundRect(0,0,w,h,w*.075);ctx.fill();ctx.stroke();
+  const opacity=ctx.globalAlpha;
   const rows=[.53,.72,.40,.66];
   rows.forEach((len,i)=>{
     const yy=h*(.22+i*.18),cursor=.72+.28*Math.sin(t*2.6+i*1.3);
     ctx.fillStyle=i===1?'#ffb77bd9':'#8de3ffc4';
-    ctx.globalAlpha=.6+.4*cursor;
+    ctx.globalAlpha=opacity*(.6+.4*cursor);
     ctx.fillRect(w*.115,yy,w*len,h*.035);
     ctx.fillRect(w*.055,yy,h*.025,h*.035);
   });
@@ -91,9 +88,10 @@ export function drawOrb(ctx:CanvasRenderingContext2D,r:AvatarRect,t:number){
   });
   ctx.strokeStyle='#91ddff58';ctx.beginPath();ctx.ellipse(x,y,radius*1.23,radius*.35,-.34+t*.14,0,TAU);ctx.stroke();
   ctx.strokeStyle='#ffb87577';ctx.beginPath();ctx.ellipse(x,y,radius*1.2,radius*.43,.72+t*.11,0,TAU);ctx.stroke();
+  const opacity=ctx.globalAlpha;
   points.sort((a,b)=>a.z-b.z).forEach((p,i)=>{
     ctx.fillStyle=i%7===0?'#ffb97d':'#c3f4ff';
-    ctx.globalAlpha=.45+.55*((p.z+1)/2);
+    ctx.globalAlpha=opacity*(.45+.55*((p.z+1)/2));
     ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1.1,radius*(.025+.01*(p.z+1))),0,TAU);ctx.fill();
   });
   ctx.restore();

@@ -23,7 +23,6 @@ export default function Header() {
       <button className="menu-button" aria-expanded={open} aria-controls="nav-links" onClick={()=>setOpen(!open)}>{open?'Close':'Menu'} <span aria-hidden="true">{open?'×':'☰'}</span></button>
       <div id="nav-links" className={'nav-links'+(open?' open':'')}>
         {links.map(link=><a key={link.id} href={'#'+link.id} aria-current={active===link.id?'location':undefined} onClick={()=>{setOpen(false);setActive(link.id)}}>{link.label}</a>)}
-        <a className="nav-github" href="https://github.com/GS-Professional">GitHub <span className="arrow-ne" aria-hidden="true"/></a>
       </div>
     </nav>
   </header>;

@@ -23,10 +23,10 @@ export default function SmoothScroll() {
       lenis = new Lenis({
         autoRaf: true,
         smoothWheel: true,
-        lerp: 0.085,
+        lerp: 0.14,
         syncTouch: false,
         autoResize: true,
-        allowNestedScroll: true,
+        allowNestedScroll: false,
         respectReducedMotion: true,
       });
     };

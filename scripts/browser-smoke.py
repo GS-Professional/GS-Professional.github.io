@@ -5,7 +5,7 @@ with sync_playwright() as p:
  launch=lambda: p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'),headless=True,args=['--no-sandbox','--disable-gpu','--single-process','--no-zygote'] if os.environ.get('CHROMIUM_SINGLE_PROCESS') else [])
  browser=launch()
  errors=[]
- for name,viewport,mobile in [('desktop',{'width':1440,'height':900},False),('mobile',{'width':390,'height':844},True),('small',{'width':360,'height':640},True)]:
+ for name,viewport,mobile in [('desktop',{'width':1440,'height':900},False),('tablet',{'width':768,'height':1024},False),('mobile',{'width':390,'height':844},True),('small',{'width':360,'height':640},True)]:
   page=browser.new_page(viewport=viewport,device_scale_factor=1,is_mobile=mobile,has_touch=mobile)
   page.on('pageerror', lambda e:errors.append(str(e)))
   page.on('response', lambda r: errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 else None)
@@ -56,7 +56,12 @@ with sync_playwright() as p:
   page.wait_for_function("document.querySelector('canvas').dataset.scene==='1' && document.querySelector('canvas').dataset.transition==='none'")
   page.evaluate("window.scrollTo(0,(document.querySelector('.scroll-film').offsetHeight-innerHeight)*.91)")
   page.wait_for_function("document.querySelector('canvas').dataset.scene==='2' && document.querySelector('canvas').dataset.transition==='none'")
-  page.locator('.skip-film').click()
+  assert not page.locator('.skip-film,.chapter-track,.hero-actions,.nav-github').count()
+  assert page.locator('h1').inner_text().split()==['Hi,','Sanjay','here.']
+  assert page.locator('#contact a').count()==1
+  assert page.locator('.achievements dt').count()==4
+  assert '8.95/10' in page.locator('#about').inner_text()
+  page.locator('.scroll-prompt').click()
   page.wait_for_timeout(1200)
   assert page.locator('#work').evaluate('(e)=>e.getBoundingClientRect().top')<110
   assert page.evaluate("location.hash")=='#work'
