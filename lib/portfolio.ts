@@ -5,10 +5,10 @@ export const profile = {
   coursework: [
     'Data Structures and Algorithms in C and C++',
     'Graph Algorithms',
-    'Computer Programming in C++ with Lab',
+    'Computer Programming in C++',
     'Object-Oriented Programming in C++',
     'Computer Networks',
-    'Scalable Systems',
+    'Scalable Systems (OpenMP, MPI, CUDA)',
     'Machine Learning',
     'Soft Computing',
     'Linear Algebra',
