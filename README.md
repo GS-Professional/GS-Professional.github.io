@@ -73,7 +73,7 @@ To preview as the published user site, select **Settings → Pages → Deploy fr
 
 Update `lib/portfolio.ts` for content. The public profile is the source of the display name and education; project descriptions are based on each repository's README. The design deliberately excludes private repositories and unverified employment, metrics, or contact details.
 
-The greeting rotates a single hand around the wrist with a small overlap at the joint. Scroll progress controls the transition, camera push and eight-frame walk. The glass doors slide apart before the threshold and close in front of the character inside the hall. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
+The greeting rotates a single hand around the wrist with a small overlap at the joint. Scroll progress controls the transition, camera push and eight-frame walk. The glass doors slide apart before the threshold and close in front of the character inside the hall. Each scroll position draws one pose to avoid ghosting. The canvas follows the device pixel ratio up to 16 megapixels and 8192 pixels per edge. The frame index is only for diagnostics. Idle motion runs at about 30 fps and pauses offscreen. Reduced motion shows a static greeting.
 
 Edit the education, achievement cards and contact values in `lib/portfolio.ts`. Empty contact values render as inactive placeholders. The ratings and problem count are manually maintained.
 

@@ -185,7 +185,7 @@ html.lenis{scroll-behavior:auto!important}
 .scroll-film{height:340svh}
 .film-sticky{background:radial-gradient(ellipse 39% 62% at 90% 50%,#a64f31,transparent 92%),radial-gradient(ellipse 54% 72% at 58% 35%,#234585,transparent 92%),#080a13}
 .hero-poster:has(~ .hero-canvas.is-ready){visibility:hidden}
-.hero-canvas.is-ready{filter:brightness(1.055)}
+
 .scene-intro{margin:0;translate:0 -50%;max-width:60%}
 .scene h1{font-size:min(8.4vw,8rem);line-height:.98}
 .hero-last{white-space:nowrap}
@@ -344,4 +344,17 @@ html.lenis{scroll-behavior:auto!important}
 @media(max-aspect-ratio:17/20),(max-width:650px){
  .coast{background-position:42% 45%}
  .film-shade{background:linear-gradient(0deg,#080a10 0%,#060e2094 28%,transparent 52%)}
+}
+
+.scene-middle{top:51%;margin:0;translate:0 -50%;max-width:48%}
+.scene-middle h2{font-size:min(4.65vw,7.6svh,78px);line-height:1.04;letter-spacing:-.055em}
+.degree-label{display:block;color:var(--orange);font:700 clamp(12px,1.05vw,17px)/1.4 var(--font);letter-spacing:.07em;margin-bottom:.4em}
+.degree-label+ .degree-label{margin-top:clamp(16px,3.6svh,36px)}
+.scene-middle p{font-size:clamp(14px,1.18vw,19px);line-height:1.55;max-width:44ch;margin-top:clamp(14px,3svh,28px)}
+@media(max-aspect-ratio:17/20),(max-width:650px){
+ .scene-middle{top:62%;translate:none;max-width:100%}
+ .scene-middle h2{font-size:min(9.2vw,4.65svh)}
+ .degree-label{font-size:clamp(11px,1.55svh,15px);margin-bottom:.2em}
+ .degree-label+ .degree-label{margin-top:1.6svh}
+ .scene-middle p{font-size:clamp(12px,1.72svh,17px);max-width:48ch;line-height:1.45;margin-top:1.7svh}
 }

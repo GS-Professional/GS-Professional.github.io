@@ -15,7 +15,7 @@ export default function Home(){
         <section id="about" className="section about-section wrap">
           <div className="section-heading"><div><div className="eyebrow">About me</div><h2>Goru <em>Sanjay.</em></h2></div><p>{profile.summary}</p></div>
           <div className="about-grid">
-            <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.period} · CGPA {e.cgpa}/10</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p>
+            <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.result}</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p>
             </div>)}
               <section className="coursework" aria-labelledby="coursework-title">
                 <h3 id="coursework-title">Coursework</h3>

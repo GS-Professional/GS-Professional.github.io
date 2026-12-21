@@ -15,8 +15,10 @@ export const profile = {
     'Probability, Statistics and Stochastic Processes',
   ],
   education: [
-    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', cgpa: '8.95', period: '2026 – 2028 (expected)' },
-    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', cgpa: '7.00', period: '2021 – 2025' },
+    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', result: '2026 – 2028 (expected) · CGPA 8.95/10' },
+    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', result: '2021 – 2025 · CGPA 7.00/10' },
+    { degree: 'Class 12', field: 'Telangana State Board', institution: 'Sri Chaitanya College, Madhapur, Hyderabad', result: '93.6%' },
+    { degree: 'Class 10', field: 'Andhra Pradesh State Board', institution: 'Sri Chaitanya School, Vijayawada', result: '9.5/10' },
   ],
 };
 export type Artwork = 'review' | 'memory' | 'board' | 'campus';

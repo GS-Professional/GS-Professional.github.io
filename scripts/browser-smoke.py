@@ -58,6 +58,11 @@ with sync_playwright() as p:
   assert 'IOQM' in page.locator('#achievements h4').all_text_contents()
   assert 'PRMO' not in page.locator('#achievements').inner_text()
   assert page.locator('.draft-note,.footer>span').count()==0
+  assert page.locator('.edu').count()==4
+  assert '93.6%' in page.locator('.edu').nth(2).inner_text()
+  assert '9.5/10' in page.locator('.edu').nth(3).inner_text()
+  heading=page.locator('.scene-middle h2').inner_text()
+  assert heading.index('IIT (ISM) Dhanbad')<heading.index('NITK Surathkal')
   assert '8.95/10' in page.locator('#about').inner_text()
   assert page.locator('.scroll-prompt').count()==0
   assert page.locator('.scene-final').count()==0

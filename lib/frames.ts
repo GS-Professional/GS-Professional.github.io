@@ -4,6 +4,7 @@ export const AVATAR_ASSETS = [
   '/sequence/campus.webp',
   '/sequence/walk.webp',
   '/sequence/turn.webp',
+  '/sequence/lift.webp',
 ] as const;
 export const FRAME_COUNT = 90;
 export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
@@ -57,9 +58,9 @@ export function avatarRect(sw: number, sh: number, dw: number, dh: number, progr
 // The turn ends at the first footfall, in the same coordinates as the campus.
 export function turnPose(p:number) {
   return {
-    reveal: smooth((p-.12)/.025),
-    pullback: smooth((p-.10)/.28),
-    pose: 5*clamp((p-.155)/.195),
-    stride: smooth((p-.35)/.03),
+    reveal: p>=.175 ? 1 : 0,
+    pullback: smooth((p-.10)/.255),
+    pose: p<.175 ? 0 : p<.215 ? 1 : p<.26 ? 2 : p<.30 ? 3 : p<.34 ? 4 : 5,
+    stride: p>=.38 ? 1 : 0,
   };
 }

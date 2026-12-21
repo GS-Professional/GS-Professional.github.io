@@ -79,7 +79,7 @@ test('greeting alternates the wave direction and then rests', () => {
 test('the backpack turn finishes before walking starts and reverses on scroll',()=>{
   const {turnPose,approach}=moduleExports;
   assert.equal(turnPose(.1).reveal,0);
-  assert.equal(turnPose(.16).reveal,1);
+  assert.equal(turnPose(.175).reveal,1);
   assert.equal(turnPose(.38).stride,1);
   assert.equal(turnPose(.38).pullback,1);
   assert.equal(approach(.38).frame,0);

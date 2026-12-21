@@ -1,4 +1,4 @@
-import { waveSway, approach, smooth, turnPose, type AvatarRect } from './frames';
+import { waveSway, approach, turnPose, type AvatarRect } from './frames';
 
 /** Cut through the wrist only. The overlapping joint stays covered during rotation. */
 export function drawWave(ctx:CanvasRenderingContext2D,img:HTMLImageElement,r:AvatarRect,time:number){
@@ -95,36 +95,28 @@ function drawWalker(ctx:CanvasRenderingContext2D,walker:HTMLImageElement,walk:Re
   ctx.drawImage(walker,col*cell+2,row*cell+1,cell-4,cell-2,-height/2,-height*.985,height,height);
 }
 
-// Body centre (not sprite cell centre) keeps the torso anchored as the bag swings.
-const centres = [267,749,1235,270,752,1250];
-export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,walker:HTMLImageElement,
+// Follow the gap between the large sprites, including the elbow and the bag.
+const split = 'M500 0 L555 400 L555 530 L514 715 L515 880 L545 910 L545 1150 L475 1536';
+const centres = [0,250,718,270,752,1250];
+export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lift:HTMLImageElement,
   r:AvatarRect,w:number,h:number,p:number){
   const {walk,size,cx,door}=placement(w,h,r.compact,p);
-  const {pullback:t,pose,reveal,stride}=turnPose(p);
+  const {pullback:t,pose}=turnPose(p);
   const scale=size/1254;
   const x=(r.x+.435*r.width)*(1-t)+(cx+(walk.x-627)*scale)*t;
   const top=(r.y+.02*r.height)*(1-t)+(door+(walk.feet-898-.96*walk.height)*scale)*t;
   const height=r.height*2.58*(1-t)+walk.height*.96*scale*t;
   ctx.save();
   ctx.translate(x,top);
-  const draw=(index:number,opacity:number)=>{
-    if(opacity<=0)return;
-    ctx.globalAlpha=opacity;
+  if(pose<=2){
+    const unit=height/1504;
+    ctx.scale(unit,unit);
+    ctx.translate(-centres[pose],-15);
+    ctx.clip(new Path2D(split+(pose===1?' H0 V0 Z':' H1024 V0 Z')));
+    ctx.drawImage(lift,0,0);
+  }else{
     const unit=height/488;
-    ctx.drawImage(sheet,centres[index]-140,index<3?0:512,280,512,-140*unit,-11*unit,280*unit,512*unit);
-  };
-  const frame=Math.floor(pose);
-  const blend=smooth((pose-frame-.34)/.32);
-  draw(frame,reveal*(1-blend**4)*(1-stride*stride));
-  if(frame<5)draw(frame+1,blend);
-  ctx.restore();
-  if(stride>0){
-    ctx.save();
-    ctx.globalAlpha=stride;
-    ctx.translate(cx,door);
-    ctx.scale(scale,scale);
-    ctx.translate(-627,-898);
-    drawWalker(ctx,walker,walk);
-    ctx.restore();
+    ctx.drawImage(sheet,centres[pose]-140,512,280,512,-140*unit,-11*unit,280*unit,512*unit);
   }
+  ctx.restore();
 }

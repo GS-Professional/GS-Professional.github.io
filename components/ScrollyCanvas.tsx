@@ -69,12 +69,13 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
         if(el.dataset.mask!==mask){el.style.maskImage=mask;el.dataset.mask=mask;}
         if(reveal<1){
           context.save();
-          context.globalAlpha=1-reveal**4;
+          const zoom=1-.86*pullback;
           const bob=reduced?0:Math.sin(time*1.7)*base.height*.0045;
-          drawWave(context,images[0],{...base,y:base.y+bob},time);
+          drawWave(context,images[0],{...base,x:base.x+base.width*.435*(1-zoom),
+            y:base.y+bob+pullback*height*.46,width:base.width*zoom,height:base.height*zoom},time);
           context.restore();
         }
-        if(reveal>0) drawTurn(context,images[3],images[2],base,width,height,p);
+        if(reveal>0) drawTurn(context,images[3],images[4],base,width,height,p);
       }else if(el.dataset.mask!=='campus'){
         el.style.maskImage='none';el.dataset.mask='campus';
       }
@@ -89,11 +90,16 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
     const resize=()=>{
       const bounds=el.getBoundingClientRect();
       if(!bounds.width||!bounds.height)return;
-      const ratio=Math.min(window.devicePixelRatio||1,1.5,1600/Math.max(bounds.width,bounds.height));
-      width=Math.max(1,Math.round(bounds.width*ratio));height=Math.max(1,Math.round(bounds.height*ratio));
-      el.width=width; el.height=height;el.dataset.mask='';
+      // Use device pixels up to an 8K edge or 16 MP surface, keeping layout in CSS pixels.
+      const ratio=Math.min(window.devicePixelRatio||1,8192/Math.max(bounds.width,bounds.height),
+        Math.sqrt(16777216/(bounds.width*bounds.height)));
+      width=bounds.width;height=bounds.height;
+      el.width=Math.round(width*ratio); el.height=Math.round(height*ratio);el.dataset.mask='';
+      context.setTransform(el.width/width,0,0,el.height/height,0,0);
+      context.imageSmoothingQuality='high';
       lastFrame=-1;schedule();
     };
+    window.addEventListener('resize',resize);
     const observer=new ResizeObserver(resize);observer.observe(el);
     const visibility=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
@@ -106,7 +112,7 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
       if(disposed)return;
       images=loaded;start=performance.now();resize();
     }).catch(()=>{/* CSS avatar poster remains available if loading fails. */});
-    return ()=>{disposed=true;observer.disconnect();visibility.disconnect();document.removeEventListener('visibilitychange',onVisibility);unsubscribe();cancelAnimationFrame(raf);};
+    return ()=>{disposed=true;window.removeEventListener('resize',resize);observer.disconnect();visibility.disconnect();document.removeEventListener('visibilitychange',onVisibility);unsubscribe();cancelAnimationFrame(raf);};
   },[progress,reduced]);
   return <canvas ref={canvas} className={'hero-canvas'+(ready?' is-ready':'')} aria-hidden="true"/>;
 }
