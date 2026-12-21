@@ -5,6 +5,7 @@ export const AVATAR_ASSETS = [
   '/sequence/walk.webp',
   '/sequence/turn.webp',
   '/sequence/lift.webp',
+  '/sequence/angles.webp',
 ] as const;
 export const FRAME_COUNT = 90;
 export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));

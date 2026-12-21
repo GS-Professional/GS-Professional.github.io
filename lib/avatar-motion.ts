@@ -101,8 +101,53 @@ const split = 'M500 0 L555 400 L555 530 L514 715 L515 880 L545 910 L545 1150 L47
 // instead of cutting the three high-resolution poses into equal columns.
 const rearSplit = 'M843 0 L843 232 L873 298 L871 338 L836 422 L830 740 L816 1254';
 const centres = [0,250,718,185,610,1047];
+// Keep the greeting face until the head turns. The neckline of each pose
+// follows its shirt collar, leaving the arms and backpack on the body layer.
+const necklines = [
+  '',
+  'M0 244 H196 L200 204 H278 L289 215 H512 V1536 H0 Z',
+  'M510 254 H655 L661 204 H735 L745 216 H1024 V1536 H510 Z',
+  'M0 202 H132 L122 148 H195 L207 180 H425 V1254 H0 Z',
+];
+// Feather only the neck in source pixels. Cache the masks so scrolling
+// never needs to allocate an intermediate canvas or soften facial details.
+const portraitCache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+function featherNeck(source:HTMLImageElement, start:number, end:number){
+  const cached=portraitCache.get(source);
+  if(cached)return cached;
+  const layer=document.createElement('canvas');
+  layer.width=source.naturalWidth;
+  layer.height=end;
+  const ctx=layer.getContext('2d');
+  if(!ctx)return source;
+  ctx.drawImage(source,0,0);
+  const alpha=ctx.createLinearGradient(0,start,0,end);
+  alpha.addColorStop(0,'black');
+  alpha.addColorStop(1,'transparent');
+  ctx.globalCompositeOperation='destination-in';
+  ctx.fillStyle=alpha;
+  ctx.fillRect(0,0,layer.width,end);
+  portraitCache.set(source,layer);
+  return layer;
+}
+
+function drawPortrait(ctx:CanvasRenderingContext2D,pose:number,greeting:HTMLImageElement,angles:HTMLImageElement){
+  ctx.save();
+  if(pose===1){
+    ctx.clip(new Path2D('M100 0 H370 V210 H290 L284 237 Q247 273 202 242 L196 235 H100 Z'));
+    ctx.drawImage(featherNeck(greeting,422,463),190,0,420,463,130,3,226.8,250.02);
+  }else if(pose===2){
+    ctx.clip(new Path2D('M540 0 H830 V214 H743 L743 229 Q712 260 660 245 L655 240 H540 Z'));
+    ctx.drawImage(featherNeck(angles,765,835),0,0,887,835,555,3,262,835*262/887);
+  }else{
+    ctx.clip(new Path2D('M30 0 H260 V178 H205 L135 221 H30 Z'));
+    ctx.drawImage(angles,887,0,887,887,59,2,204,204);
+  }
+  ctx.restore();
+}
+
 export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lift:HTMLImageElement,
-  r:AvatarRect,w:number,h:number,p:number){
+  greeting:HTMLImageElement,angles:HTMLImageElement,r:AvatarRect,w:number,h:number,p:number){
   const {walk,size,cx,door}=placement(w,h,r.compact,p);
   const {pullback:t,pose}=turnPose(p);
   const scale=size/1254;
@@ -116,7 +161,11 @@ export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lif
     ctx.scale(unit,unit);
     ctx.translate(-centres[pose],-15);
     ctx.clip(new Path2D(split+(pose===1?' H0 V0 Z':' H1024 V0 Z')));
+    ctx.save();
+    ctx.clip(new Path2D(necklines[pose]));
     ctx.drawImage(lift,0,0);
+    ctx.restore();
+    drawPortrait(ctx,pose,greeting,angles);
   }else{
     const unit=height/1235;
     ctx.scale(unit,unit);
@@ -128,7 +177,11 @@ export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lif
     }else{
       ctx.clip(new Path2D(rearSplit+(pose===4?' H425 V0 Z':' H1254 V0 Z')));
     }
+    ctx.save();
+    if(pose===3)ctx.clip(new Path2D(necklines[pose]));
     ctx.drawImage(sheet,0,0);
+    ctx.restore();
+    if(pose===3)drawPortrait(ctx,pose,greeting,angles);
   }
   ctx.restore();
 }

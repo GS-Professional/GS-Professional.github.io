@@ -75,7 +75,7 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
             y:base.y+bob+pullback*height*.46,width:base.width*zoom,height:base.height*zoom},time);
           context.restore();
         }
-        if(reveal>0) drawTurn(context,images[3],images[4],base,width,height,p);
+        if(reveal>0) drawTurn(context,images[3],images[4],images[0],images[5],base,width,height,p);
       }else if(el.dataset.mask!=='campus'){
         el.style.maskImage='none';el.dataset.mask='campus';
       }
