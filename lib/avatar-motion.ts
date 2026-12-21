@@ -97,7 +97,10 @@ function drawWalker(ctx:CanvasRenderingContext2D,walker:HTMLImageElement,walk:Re
 
 // Follow the gap between the large sprites, including the elbow and the bag.
 const split = 'M500 0 L555 400 L555 530 L514 715 L515 880 L545 910 L545 1150 L475 1536';
-const centres = [0,250,718,270,752,1250];
+// The middle elbow extends past the last figure's hand. Follow the gap
+// instead of cutting the three high-resolution poses into equal columns.
+const rearSplit = 'M843 0 L843 232 L873 298 L871 338 L836 422 L830 740 L816 1254';
+const centres = [0,250,718,185,610,1047];
 export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lift:HTMLImageElement,
   r:AvatarRect,w:number,h:number,p:number){
   const {walk,size,cx,door}=placement(w,h,r.compact,p);
@@ -115,8 +118,17 @@ export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,lif
     ctx.clip(new Path2D(split+(pose===1?' H0 V0 Z':' H1024 V0 Z')));
     ctx.drawImage(lift,0,0);
   }else{
-    const unit=height/488;
-    ctx.drawImage(sheet,centres[pose]-140,512,280,512,-140*unit,-11*unit,280*unit,512*unit);
+    const unit=height/1235;
+    ctx.scale(unit,unit);
+    ctx.translate(-centres[pose],-7);
+    if(pose===3){
+      ctx.beginPath();
+      ctx.rect(0,0,425,1254);
+      ctx.clip();
+    }else{
+      ctx.clip(new Path2D(rearSplit+(pose===4?' H425 V0 Z':' H1254 V0 Z')));
+    }
+    ctx.drawImage(sheet,0,0);
   }
   ctx.restore();
 }

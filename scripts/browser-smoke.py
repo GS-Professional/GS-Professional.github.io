@@ -61,6 +61,8 @@ with sync_playwright() as p:
   assert page.locator('.edu').count()==4
   assert '93.6%' in page.locator('.edu').nth(2).inner_text()
   assert '9.5/10' in page.locator('.edu').nth(3).inner_text()
+  assert 'IIT (ISM) Dhanbad' in page.locator('.scene-middle p').inner_text()
+  assert page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('/sequence/turn.webp'))")
   heading=page.locator('.scene-middle h2').inner_text()
   assert heading.index('IIT (ISM) Dhanbad')<heading.index('NITK Surathkal')
   assert '8.95/10' in page.locator('#about').inner_text()

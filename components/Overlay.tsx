@@ -15,7 +15,7 @@ export default function Overlay({progress, reduced, chapter}: {progress: MotionV
           <span className="degree-label">B.Tech · 2025</span>IIT (ISM) Dhanbad
           <span className="degree-label">M.Tech · 2028 (expected)</span>NITK Surathkal
         </h2>
-        <p>I studied Electronics and Communication Engineering at IIT and now study Computational and Data Science at NITK. I’m looking for software engineering roles.</p>
+        <p>I studied Electronics and Communication Engineering at IIT (ISM) Dhanbad and now study Computational and Data Science at NITK. I’m looking for software engineering roles.</p>
       </motion.div>
     </>}
   </div>;
