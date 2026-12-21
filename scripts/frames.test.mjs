@@ -76,3 +76,14 @@ test('greeting alternates the wave direction and then rests', () => {
   assert.equal(waveSway(3.8),0);
   for(let i=0;i<100;i++) assert.ok(Math.abs(waveSway(i*.045))<=1);
 });
+test('the backpack turn finishes before walking starts and reverses on scroll',()=>{
+  const {turnPose,approach}=moduleExports;
+  assert.equal(turnPose(.1).reveal,0);
+  assert.equal(turnPose(.16).reveal,1);
+  assert.equal(turnPose(.38).stride,1);
+  assert.equal(turnPose(.38).pullback,1);
+  assert.equal(approach(.38).frame,0);
+  const poses=Array.from({length:39},(_,i)=>Math.round(turnPose(i/100).pose));
+  assert.deepEqual([...new Set(poses)],[0,1,2,3,4,5]);
+  for(let i=38;i>=0;i--) assert.equal(Math.round(turnPose(i/100).pose),poses[i]);
+});

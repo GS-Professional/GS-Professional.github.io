@@ -1,4 +1,4 @@
-import { waveSway, approach, type AvatarRect } from './frames';
+import { waveSway, approach, smooth, turnPose, type AvatarRect } from './frames';
 
 /** Cut through the wrist only. The overlapping joint stays covered during rotation. */
 export function drawWave(ctx:CanvasRenderingContext2D,img:HTMLImageElement,r:AvatarRect,time:number){
@@ -55,12 +55,17 @@ function drawDoors(ctx:CanvasRenderingContext2D, campus:HTMLImageElement, open:n
   ctx.restore();
 }
 
-export function drawCampus(ctx: CanvasRenderingContext2D, campus: HTMLImageElement,
-  walker: HTMLImageElement, w:number, h:number, compact:boolean, progress:number) {
+function placement(w:number,h:number,compact:boolean,progress:number){
   const walk=approach(progress);
   const size=(compact ? Math.min(h*.62,w*1.38) : Math.min(h*1.13,w*.98))*walk.zoom;
   const cx=w*(compact?.5:.712);
   const door=compact ? Math.min(h*.445,h*.052+size*.715) : h*.655;
+  return {walk,size,cx,door};
+}
+
+export function drawCampus(ctx: CanvasRenderingContext2D, campus: HTMLImageElement,
+  walker: HTMLImageElement, w:number, h:number, compact:boolean, progress:number) {
+  const {walk,size,cx,door}=placement(w,h,compact,progress);
   ctx.save();
   ctx.translate(cx,door);
   ctx.scale(size/1254,size/1254);
@@ -68,10 +73,18 @@ export function drawCampus(ctx: CanvasRenderingContext2D, campus: HTMLImageEleme
   ctx.drawImage(campus,0,0,1254,1254);
   drawHall(ctx);
   if(!walk.inside)drawDoors(ctx,campus,walk.opening);
+  if(progress<.38){ctx.restore();return;}
   ctx.save();
   if(walk.inside){
     ctx.beginPath();ctx.rect(603,831,48,67);ctx.clip();
   }
+  drawWalker(ctx,walker,walk);
+  ctx.restore();
+  if(walk.inside)drawDoors(ctx,campus,walk.opening);
+  ctx.restore();
+}
+
+function drawWalker(ctx:CanvasRenderingContext2D,walker:HTMLImageElement,walk:ReturnType<typeof approach>){
   const cell=walker.naturalWidth/4;
   const col=walk.frame%4,row=Math.floor(walk.frame/4);
   const {height,x,feet}=walk;
@@ -80,7 +93,38 @@ export function drawCampus(ctx: CanvasRenderingContext2D, campus: HTMLImageEleme
   ctx.beginPath();ctx.ellipse(0,0,height*.20,height*.022,0,0,Math.PI*2);ctx.fill();
   if(row)ctx.scale(-1,1);
   ctx.drawImage(walker,col*cell+2,row*cell+1,cell-4,cell-2,-height/2,-height*.985,height,height);
+}
+
+// Body centre (not sprite cell centre) keeps the torso anchored as the bag swings.
+const centres = [267,749,1235,270,752,1250];
+export function drawTurn(ctx:CanvasRenderingContext2D,sheet:HTMLImageElement,walker:HTMLImageElement,
+  r:AvatarRect,w:number,h:number,p:number){
+  const {walk,size,cx,door}=placement(w,h,r.compact,p);
+  const {pullback:t,pose,reveal,stride}=turnPose(p);
+  const scale=size/1254;
+  const x=(r.x+.435*r.width)*(1-t)+(cx+(walk.x-627)*scale)*t;
+  const top=(r.y+.02*r.height)*(1-t)+(door+(walk.feet-898-.96*walk.height)*scale)*t;
+  const height=r.height*2.58*(1-t)+walk.height*.96*scale*t;
+  ctx.save();
+  ctx.translate(x,top);
+  const draw=(index:number,opacity:number)=>{
+    if(opacity<=0)return;
+    ctx.globalAlpha=opacity;
+    const unit=height/488;
+    ctx.drawImage(sheet,centres[index]-140,index<3?0:512,280,512,-140*unit,-11*unit,280*unit,512*unit);
+  };
+  const frame=Math.floor(pose);
+  const blend=smooth((pose-frame-.34)/.32);
+  draw(frame,reveal*(1-blend**4)*(1-stride*stride));
+  if(frame<5)draw(frame+1,blend);
   ctx.restore();
-  if(walk.inside)drawDoors(ctx,campus,walk.opening);
-  ctx.restore();
+  if(stride>0){
+    ctx.save();
+    ctx.globalAlpha=stride;
+    ctx.translate(cx,door);
+    ctx.scale(scale,scale);
+    ctx.translate(-627,-898);
+    drawWalker(ctx,walker,walk);
+    ctx.restore();
+  }
 }

@@ -73,7 +73,10 @@ with sync_playwright() as p:
   page.screenshot(path=f'/tmp/portfolio-{name}-work.png')
   assert page.locator('#projects .project').count()==4
   assert page.locator('#projects h3').all_text_contents()[0]=='CampusHive'
-  assert page.locator('.edu li').count()==13
+  courses=page.locator('.coursework li').all_text_contents()
+  assert len(set(courses))==len(courses)==10 and not page.locator('.edu ul').count()
+  assert sum('Probability' in s for s in courses)==sum('Data Structures' in s for s in courses)==1
+  assert all(s in page.locator('.focus-panel').inner_text() for s in ['MongoDB','Express.js','React','Node.js','edge cases'])
   assert 'over 500' in page.locator('.solved').inner_text()
   assert page.locator('.result .project-copy strong').all_text_contents()[:4]==['1,341','1,610','5,632','1,628']
   assert not any(c.isdigit() for c in page.locator('#achievements').evaluate("e=>Array.from(e.querySelectorAll('.result-art'),n=>n.textContent).join('')"))

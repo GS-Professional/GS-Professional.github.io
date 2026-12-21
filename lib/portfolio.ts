@@ -2,9 +2,21 @@ export const profile = {
   name: 'Goru Sanjay',
   github: 'https://github.com/GS-Professional',
   summary: 'I’m drawn to software engineering, agentic AI and mathematics. I’m especially curious about how AI agents make decisions, how we can check their reasoning and what it takes to build software people can rely on.',
+  coursework: [
+    'Data Structures and Algorithms in C and C++',
+    'Graph Algorithms',
+    'Computer Programming in C++ with Lab',
+    'Object-Oriented Programming in C++',
+    'Computer Networks',
+    'Scalable Systems',
+    'Machine Learning',
+    'Soft Computing',
+    'Linear Algebra',
+    'Probability, Statistics and Stochastic Processes',
+  ],
   education: [
-    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', courses: ['Data Structures and Algorithms', 'Scalable Systems', 'Machine Learning', 'Probability, Statistics and Stochastic Processes', 'Linear Algebra'], cgpa: '8.95', period: '2026 – 2028 (expected)' },
-    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', courses: ['Computer Programming in C++ with Lab', 'Data Structures and Algorithms in C++', 'Probability and Statistics', 'Linear Algebra', 'Object-Oriented Programming in C++', 'Soft Computing', 'Computer Networks', 'Graph Algorithms'], cgpa: '7.00', period: '2021 – 2025' },
+    { degree: 'M.Tech', field: 'Computational and Data Science', institution: 'NIT Karnataka, Surathkal', cgpa: '8.95', period: '2026 – 2028 (expected)' },
+    { degree: 'B.Tech', field: 'Electronics and Communication Engineering', institution: 'IIT (ISM) Dhanbad', cgpa: '7.00', period: '2021 – 2025' },
   ],
 };
 export type Artwork = 'review' | 'memory' | 'board' | 'campus';
@@ -17,10 +29,10 @@ export const projects: Project[] = [
 ];
 export const skills = [
   ['Languages', 'C, C++, Python, JavaScript, TypeScript'],
-  ['Web development', 'HTML, CSS, React, Node.js, Express, Hono'],
-  ['Data and tools', 'PostgreSQL, MongoDB, Redis, Git'],
+  ['Web development', 'HTML, CSS and Hono. Learning the MERN stack (MongoDB, Express.js, React and Node.js).'],
+  ['Data and tools', 'PostgreSQL, Redis, Git'],
   ['Computer science', 'Object-oriented programming, operating systems, database management systems, computer networks and API design'],
-  ['Problem solving', 'Data structures, algorithms and number theory'],
+  ['Problem solving', 'Breaking down problems, comparing time and space complexity, and testing edge cases'],
 ];
 export const achievements = [
   { group: 'Competitive programming', cards: [

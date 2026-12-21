@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useTransform, useScroll, useMotionValueEvent, useReducedMotion, type MotionValue } from 'framer-motion';
-import { AVATAR_ASSETS, smooth, avatarRect, frameForProgress, sceneMix, waveSway } from '@/lib/frames';
-import { drawWave, drawCampus } from '@/lib/avatar-motion';
+import { AVATAR_ASSETS, avatarRect, frameForProgress, sceneMix, turnPose, waveSway } from '@/lib/frames';
+import { drawWave, drawCampus, drawTurn } from '@/lib/avatar-motion';
 import Overlay from './Overlay';
 
 function loadImage(url: string): Promise<HTMLImageElement> {
@@ -60,29 +60,30 @@ function Canvas({ progress, reduced }: { progress: MotionValue<number>; reduced:
         context.fillStyle=side;context.fillRect(0,0,width,height);
         context.restore();
       }
-      if (stage<.7) {
-        const fade=(base.y+base.height*.82)/height;
-        const end=(base.y+base.height)/height;
-        if(el.dataset.mask!=='greeting'){
-          el.style.maskImage='linear-gradient(black '+fade*100+'%,transparent '+end*100+'%)';
-          el.dataset.mask='greeting';
+      const {reveal,pullback}=turnPose(p);
+      if(p<.38){
+        // Pull the crop down to reveal the legs as the camera retreats.
+        const crop=(base.y+base.height)/height;
+        const edge=crop+(1.24-crop)*pullback**(base.compact?2:1);
+        const mask='linear-gradient(black '+(edge-.18*base.height/height)*100+'%,transparent '+edge*100+'%)';
+        if(el.dataset.mask!==mask){el.style.maskImage=mask;el.dataset.mask=mask;}
+        if(reveal<1){
+          context.save();
+          context.globalAlpha=1-reveal**4;
+          const bob=reduced?0:Math.sin(time*1.7)*base.height*.0045;
+          drawWave(context,images[0],{...base,y:base.y+bob},time);
+          context.restore();
         }
+        if(reveal>0) drawTurn(context,images[3],images[2],base,width,height,p);
       }else if(el.dataset.mask!=='campus'){
         el.style.maskImage='none';el.dataset.mask='campus';
-      }
-      if(stage<1){
-        context.save();
-        context.globalAlpha=1-smooth(stage*1.45);
-        const bob=reduced?0:Math.sin(time*1.7)*base.height*.0045;
-        drawWave(context,images[0],{...base,x:base.x+stage*base.width*.09,y:base.y+bob},time);
-        context.restore();
       }
       el.dataset.frame=String(frame);
       el.dataset.scene=String(stage>=.5 ? 1 : 0);
       el.dataset.transition=stage>0 && stage<1?'0-1':'none';
       el.dataset.wave=String(Math.round(waveSway(time)*100));
       if(!didPaint){didPaint=true;setReady(true);}
-      if(!reduced && stage<1) schedule();
+      if(!reduced && reveal<1) schedule();
     };
     function schedule(){ if(!raf && !disposed && visible && !document.hidden) raf=requestAnimationFrame(draw); }
     const resize=()=>{

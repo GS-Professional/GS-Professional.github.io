@@ -233,9 +233,10 @@ html.lenis{scroll-behavior:auto!important}
 .campus-question{font-weight:750;margin:16px 0 10px;font-size:14px}
 .campus-reply{border-radius:8px;background:#f4e9d6;padding:10px 12px;line-height:1.5}
 .campus-reply b{display:block;color:#176344;margin-bottom:3px}
-.edu h5{color:#e3e1e0;font-size:13px;margin:15px 0 6px;font-weight:650}
-.edu ul{list-style:disc;padding-left:17px;color:#bcbecb;font-size:13px;line-height:1.75}
-.edu li::marker{color:var(--orange)}
+.coursework{border-top:1px solid var(--line);padding-top:20px}
+.coursework h3{margin-bottom:12px}
+.coursework ul{list-style:disc;padding-left:17px;color:#bcbecb;font-size:13px;line-height:1.75}
+.coursework li::marker{color:var(--orange)}
 .focus-panel{display:flex;flex-direction:column}
 .interests{margin-top:auto}
 .interests h4,.solved strong{color:var(--orange)}

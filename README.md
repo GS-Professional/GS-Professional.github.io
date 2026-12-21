@@ -12,7 +12,7 @@ This design is an independent branch. It does not overwrite the production site 
 - Mobile-friendly layout, keyboard-visible focus, a skip link, and a static reduced-motion experience.
 - Lenis smooths wheel scrolling and section navigation without transforming the document. Touch swipes, keyboard and scrollbar retain native behavior; reduced-motion preference disables Lenis.
 
-The greeting uses an animated avatar and an illustrated coastal sunset. Scroll to follow a rear-view walk cycle toward a stylized rendering of NITK Surathkal based on a [campus reference](https://collegedunia.com/university/25620-national-institute-of-technology-nitk-surathkal/gallery). The project-card illustrations are conceptual UI graphics, not product screenshots.
+The greeting uses an animated avatar and an illustrated coastal sunset. As you scroll, six poses show Sanjay turning and putting on a backpack before an eight-frame walk cycle takes him toward a stylized rendering of NITK Surathkal based on a [campus reference](https://collegedunia.com/university/25620-national-institute-of-technology-nitk-surathkal/gallery). The project-card illustrations are conceptual UI graphics, not product screenshots.
 
 ## Architecture
 
@@ -39,8 +39,8 @@ flowchart TD
 | `components/Projects.tsx` | Linked project cards and expandable technical details |
 | `lib/portfolio.ts` | Profile, public repositories, education and technical interests |
 | `lib/frames.ts` | Pure frame mapping, scene timing, easing and avatar placement |
-| `lib/avatar-motion.ts` | Hand wave and campus walk cycle |
-| `public/sequence/` | Coastal sunset, waving avatar, campus and walking frames |
+| `lib/avatar-motion.ts` | Hand wave, backpack turn and campus walk cycle |
+| `public/sequence/` | Coastal sunset, waving avatar, turn sequence, campus and walking frames |
 | `docs/` | Prebuilt GitHub Pages-compatible static deployment |
 
 ## Run locally

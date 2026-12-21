@@ -16,8 +16,12 @@ export default function Home(){
           <div className="section-heading"><div><div className="eyebrow">About me</div><h2>Goru <em>Sanjay.</em></h2></div><p>{profile.summary}</p></div>
           <div className="about-grid">
             <div className="education-panel"><h3>Education</h3>{profile.education.map(e=><div className="edu" key={e.degree}><span className="edu-period">{e.period} · CGPA {e.cgpa}/10</span><h4>{e.degree} <span>· {e.field}</span></h4><p>{e.institution}</p>
-              <h5>{e.degree==='M.Tech'?'Semester 1 coursework':'Relevant coursework'}</h5>
-              <ul>{e.courses.map(course=><li key={course}>{course}</li>)}</ul></div>)}</div>
+            </div>)}
+              <section className="coursework" aria-labelledby="coursework-title">
+                <h3 id="coursework-title">Coursework</h3>
+                <ul>{profile.coursework.map(course=><li key={course}>{course}</li>)}</ul>
+              </section>
+            </div>
             <div className="focus-panel"><h3>Technical skills</h3>
               {skills.map(([label,value])=><div className="focus-row" key={label}><h4>{label}</h4><p>{value}</p></div>)}
               <div className="focus-row interests"><h4>Beyond the keyboard</h4><p>I enjoy cricket, carrom and reverse engineering Android APKs to spot trackers.</p></div></div>

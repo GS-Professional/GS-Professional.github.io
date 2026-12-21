@@ -3,6 +3,7 @@ export const AVATAR_ASSETS = [
   '/sequence/avatar-greet.webp',
   '/sequence/campus.webp',
   '/sequence/walk.webp',
+  '/sequence/turn.webp',
 ] as const;
 export const FRAME_COUNT = 90;
 export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
@@ -19,7 +20,7 @@ export function sceneMix(progress:number) {
 
 // Map distance, gait and perspective to one reversible scroll position.
 export function approach(progress:number) {
-  const road = clamp((progress-.33)/.32);
+  const road = clamp((progress-.38)/.27);
   const distance = 1 - (1-road)/(1+1.55*road);
   const stairs = clamp((progress-.65)/.15);
   const inside = clamp((progress-.8)/.17);
@@ -51,4 +52,14 @@ export function avatarRect(sw: number, sh: number, dw: number, dh: number, progr
   const center = dw * (compact ? .5 : .727 - .005 * p);
   const y = dh * (compact ? .085 - .01 * p : .095 - .01 * p);
   return { x: center - width / 2, y, width, height, compact };
+}
+
+// The turn ends at the first footfall, in the same coordinates as the campus.
+export function turnPose(p:number) {
+  return {
+    reveal: smooth((p-.12)/.025),
+    pullback: smooth((p-.10)/.28),
+    pose: 5*clamp((p-.155)/.195),
+    stride: smooth((p-.35)/.03),
+  };
 }
